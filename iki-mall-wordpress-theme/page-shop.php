@@ -60,7 +60,7 @@ get_header();
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
-  var state = { cat: params.get('cat') || '', q: params.get('q') || '', sort: '', stock: false };
+  var state = { cat: params.get('cat') || params.get('product_cat') || '', q: params.get('q') || '', sort: '', stock: false };
   var all = [];
   var catHero = { 'IKI Beauty': 'shophero_beauty', 'IKI Tech': 'shophero_tech', 'IKI Fresh': 'shophero_fresh', 'IKI Care': 'shophero_care', 'IKI Health': 'shophero_health', 'IKI Customized': 'shophero_customized' };
 
