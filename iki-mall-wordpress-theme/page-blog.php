@@ -55,7 +55,8 @@ get_header();
     }
     var list = active === 'All' ? posts : posts.filter(function (p) { return p.topic === active; });
     grid.innerHTML = list.map(function (p) {
-      return '<article class="bcard reveal"><a href="' + IKI.esc(p.url || '/blog/') + '"><img loading="lazy" src="' + IKI.esc(p.image || '') + '" alt="' + IKI.esc(p.title) + '"></a>' +
+      var image = p.image ? '<img loading="lazy" src="' + IKI.esc(p.image) + '" alt="' + IKI.esc(p.title) + '">' : '';
+      return '<article class="bcard reveal"><a href="' + IKI.esc(p.url || '/blog/') + '">' + image + '</a>' +
         '<div class="bb"><span class="eyebrow">' + IKI.esc(p.topic) + ' · ' + IKI.esc(p.date) + '</span><h3><a href="' + IKI.esc(p.url || '/blog/') + '">' + IKI.esc(p.title) + '</a></h3><p>' + IKI.esc(p.excerpt) + '</p></div></article>';
     }).join('');
     IKI.initReveals();
