@@ -289,6 +289,7 @@ function iki_mall_register_product_lookup_route() {
         "methods" => "GET",
         "callback" => function($request) {
             $slug = sanitize_title($request["slug"]);
+            if (!function_exists("wc_get_product")) { return new WP_Error("iki_woocommerce_missing", __("WooCommerce is not active.", "iki-mall"), array("status" => 503)); }
             $post = get_page_by_path($slug, OBJECT, "product");
             if (!$post) { return new WP_Error("iki_product_not_found", __("Product not found.", "iki-mall"), array("status" => 404)); }
             $product = wc_get_product($post->ID);
