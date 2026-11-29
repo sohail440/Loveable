@@ -68,18 +68,18 @@ get_header();
   var mq = ''; for (var i = 0; i < 6; i++) mq += 'About us – About us – ';
   document.getElementById('about-marquee').textContent = mq;
   IKI.assets().then(function (a) {
-    document.getElementById('about-hero-img').src = a.about_hero;
-    document.getElementById('about-philosophy-img').src = a.about_philosophy;
-    document.getElementById('about-nature-img').src = a.about_nature;
+    if (a.about_hero) document.getElementById('about-hero-img').src = a.about_hero;
+    if (a.about_philosophy) document.getElementById('about-philosophy-img').src = a.about_philosophy;
+    if (a.about_nature) document.getElementById('about-nature-img').src = a.about_nature;
     IKI.products().then(function (list) {
       var totalReviews = list.reduce(function (s, p) { return s + (p.reviews || 0); }, 0);
       document.getElementById('mosaic').innerHTML =
-        '<figure class="reveal"><img src="' + a.about_mosaic1 + '" alt="Quality checking a product"></figure>' +
+        (a.about_mosaic1 ? '<figure class="reveal"><img loading="lazy" src="' + IKI.esc(a.about_mosaic1) + '" alt="Quality checking a product"></figure>' +
         '<div class="tile reveal"><span class="big">' + list.length + '</span><span>Products, each checked before listing</span></div>' +
-        '<figure class="reveal"><img src="' + a.about_mosaic2 + '" alt="IKI Beauty soap"></figure>' +
-        '<figure class="reveal"><img src="' + a.about_mosaic3 + '" alt="IKI Tech hard drive on a desk"></figure>' +
+        (a.about_mosaic2 ? '<figure class="reveal"><img loading="lazy" src="' + IKI.esc(a.about_mosaic2) + '" alt="IKI Beauty soap"></figure>' +
+        (a.about_mosaic3 ? '<figure class="reveal"><img loading="lazy" src="' + IKI.esc(a.about_mosaic3) + '" alt="IKI Tech hard drive on a desk"></figure>' +
         '<div class="tile light reveal"><span class="big">' + totalReviews + '+</span><span>Real customer reviews on our store</span></div>' +
-        '<figure class="reveal"><img src="' + a.about_mosaic4 + '" alt="Aab-e-Samar by IKI Fresh"></figure>' +
+        (a.about_mosaic4 ? '<figure class="reveal"><img loading="lazy" src="' + IKI.esc(a.about_mosaic4) + '" alt="Aab-e-Samar by IKI Fresh"></figure>' +
         '<div class="tile reveal"><span class="big">7 days</span><span>Easy returns on every order</span></div>' +
         '<div class="tile light reveal"><span class="big">COD</span><span>Cash on delivery, anywhere in Pakistan</span></div>';
       IKI.initReveals();
