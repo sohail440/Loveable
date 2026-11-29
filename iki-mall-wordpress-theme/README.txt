@@ -38,7 +38,7 @@ ELEMENTOR
 - Existing IKI templates remain available as legacy fallbacks. They are not automatically converted into Elementor sections; rebuild a legacy page in Elementor to make its content editable.
 
 WOOCOMMERCE
-WooCommerce native rendering is enabled. Product catalog, single product, cart and checkout content use WooCommerce when the corresponding WooCommerce pages are assigned in WooCommerce settings.
+WooCommerce native rendering is enabled. Run the IKI catalogue importer from WooCommerce > Import IKI Mall Catalogue to create real WooCommerce products; the importer can be safely re-run to update products by slug. Product catalog, single product, cart and checkout content use WooCommerce when the corresponding WooCommerce pages are assigned in WooCommerce settings. Configure shipping and at least one payment method (for example Cash on Delivery) in WooCommerce before taking orders.
 
 ASSETS AND DATA
 The images and banners are intentionally referenced by the existing IKI scripts and data. Upload the original assets later without renaming their files or changing the directory structure. Missing assets do not prevent installing the theme, but image-dependent legacy sections will not display correctly until assets are uploaded.
