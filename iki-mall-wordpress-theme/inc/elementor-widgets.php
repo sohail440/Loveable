@@ -49,6 +49,9 @@ class IKI_Mall_Elementor_Products_Widget extends \Elementor\Widget_Base {
 
     protected function register_controls() {
         $this->start_controls_section("products_section", array("label" => __("Products", "iki-mall")));
+        $this->add_control("eyebrow", array("label" => __("Eyebrow", "iki-mall"), "type" => \Elementor\Controls_Manager::TEXT, "default" => "BEST SELLERS"));
+        $this->add_control("heading", array("label" => __("Heading", "iki-mall"), "type" => \Elementor\Controls_Manager::TEXT, "default" => "Loved across Pakistan"));
+        $this->add_control("description", array("label" => __("Description", "iki-mall"), "type" => \Elementor\Controls_Manager::TEXTAREA));
         $this->add_control("limit", array("label" => __("Products to show", "iki-mall"), "type" => \Elementor\Controls_Manager::NUMBER, "min" => 1, "max" => 24, "default" => 8));
         $this->add_control("columns", array("label" => __("Columns", "iki-mall"), "type" => \Elementor\Controls_Manager::SELECT, "default" => "4", "options" => array("2" => "2", "3" => "3", "4" => "4", "5" => "5")));
         $this->add_control("orderby", array("label" => __("Order by", "iki-mall"), "type" => \Elementor\Controls_Manager::SELECT, "default" => "date", "options" => array("date" => "Newest", "popularity" => "Popularity", "rating" => "Rating", "price" => "Price", "rand" => "Random")));
@@ -71,6 +74,7 @@ class IKI_Mall_Elementor_Products_Widget extends \Elementor\Widget_Base {
         );
         if (!empty($s["category"])) { $args["category"] = array(sanitize_title($s["category"])); }
         $products = wc_get_products($args);
+        $columns = max(2, min(5, absint($s["columns"] ?? 4)));
         echo '<section class="iki-el-products"><div class="wrap">';
         if (!empty($s["eyebrow"]) || !empty($s["heading"]) || !empty($s["description"])) {
             echo '<div class="sec-head reveal">';
@@ -80,9 +84,9 @@ class IKI_Mall_Elementor_Products_Widget extends \Elementor\Widget_Base {
             echo '</div>';
         }
         if ($products) {
-            echo '<div class="grid">';
+            echo '<div class="grid" style="--iki-product-columns:' . esc_attr($columns) . ';">';
             foreach ($products as $product) {
-                if (!$product instanceof \\WC_Product) { continue; }
+                if (!$product instanceof \WC_Product) { continue; }
                 $url = get_permalink($product->get_id());
                 $image = $product->get_image("woocommerce_thumbnail", array("loading" => "lazy"));
                 echo '<article class="pcard"><a href="' . esc_url($url) . '"><div class="pi">' . $image . '</div><div class="pb">';
@@ -96,4 +100,5 @@ class IKI_Mall_Elementor_Products_Widget extends \Elementor\Widget_Base {
             echo '<p>' . esc_html__("No products are available yet.", "iki-mall") . '</p>';
         }
         echo '</div></section>';
-    }}
+    }
+}
