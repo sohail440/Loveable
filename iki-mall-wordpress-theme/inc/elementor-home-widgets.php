@@ -315,7 +315,7 @@ class IKI_Mall_Elementor_Why_Widget extends IKI_Mall_Elementor_Base {
         $s = $this->get_settings_for_display();
         echo '<section class="iki-el-why"><div class="wrap">';
         if (!empty($s['eyebrow'])) { echo '<span class="eyebrow reveal">' . esc_html($s['eyebrow']) . '</span>'; }
-        if (!empty($s['sentence'])) { echo '<p class="why-sentence reveal" style="margin-top:16px">' . wp_kses_post($s['sentence']) . '</p>'; }
+        if (!empty($s['sentence'])) { echo '<div class="why-sentence reveal" style="margin-top:16px">' . wp_kses_post($s['sentence']) . '</div>'; }
         echo '<div class="counters">';
         foreach (($s['items'] ?? array()) as $item) {
             echo '<div class="counter"><div class="num">' . esc_html($item['number'] ?? '') . esc_html($item['suffix'] ?? '') . '</div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
