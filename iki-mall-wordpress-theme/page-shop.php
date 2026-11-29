@@ -112,6 +112,10 @@ get_header();
 
   IKI.products().then(function (list) {
     all = list;
+    if (state.cat && !all.some(function (p) { return p.category === state.cat || (p.categories || []).indexOf(state.cat) >= 0; })) {
+      var match = all.find(function (p) { return (p.category || '').toLowerCase().replace(/[^a-z0-9]+/g, '-') === state.cat.toLowerCase(); });
+      if (match) state.cat = match.category;
+    }
     document.getElementById('tool-q').value = state.q;
     renderCats(); render();
   });
