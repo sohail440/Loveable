@@ -109,30 +109,37 @@ class IKI_Mall_Elementor_Marquee_Widget extends IKI_Mall_Elementor_Base {
 
 class IKI_Mall_Elementor_Category_Cards_Widget extends IKI_Mall_Elementor_Base {
     public function get_name() { return 'iki-mall-categories'; }
-    public function get_title() { return __('IKI Category Cards', 'iki-mall'); }
+    public function get_title() { return __('IKI Category Carousel', 'iki-mall'); }
     public function get_icon() { return 'eicon-gallery-grid'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Categories', 'iki-mall')));
         $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop by categories'));
         $rep = new \Elementor\Repeater();
         $rep->add_control('name', array('label' => __('Category name', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'IKI Beauty'));
-        $rep->add_control('caption', array('label' => __('Small caption', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
+        $rep->add_control('caption', array('label' => __('Caption / price range', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
+        $rep->add_control('count', array('label' => __('Product count label', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Explore collection'));
         $rep->add_control('image', array('label' => __('Image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
         $rep->add_control('link', array('label' => __('Link', 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL));
-        $this->add_control('items', array('label' => __('Category cards', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('name' => 'IKI Beauty'), array('name' => 'IKI Tech'), array('name' => 'IKI Fresh')), 'title_field' => '{{{ name }}}'));
+        $this->add_control('items', array('label' => __('Category cards', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('name' => 'IKI Beauty'), array('name' => 'IKI Tech'), array('name' => 'IKI Fresh'), array('name' => 'IKI Care'), array('name' => 'IKI Health'), array('name' => 'IKI Customized')), 'title_field' => '{{{ name }}}'));
         $this->end_controls_section();
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        echo '<section class="iki-el-categories"><div class="wrap">';
-        if (!empty($s['heading'])) { $this->section_heading('', $s['heading']); }
-        echo '<div class="iki-el-category-grid">';
+        $id = esc_attr($this->get_id());
+        echo '<section class="iki-el-category-carousel">';
+        echo '<div class="wrap"><div class="sec-head reveal" style="text-align:center;max-width:none">';
+        if (!empty($s['heading'])) { echo '<h2>' . esc_html($s['heading']) . '</h2>'; }
+        echo '</div></div><div class="cat-viewport reveal"><div class="cat-track">';
         foreach (($s['items'] ?? array()) as $item) {
-            $url = !empty($item['link']['url']) ? esc_url($item['link']['url']) : '#';
+            $url = !empty($item['link']['url']) ? esc_url($item['link']['url']) : esc_url(home_url('/shop/'));
             $img = !empty($item['image']['url']) ? '<img loading="lazy" src="' . esc_url($item['image']['url']) . '" alt="' . esc_attr($item['name'] ?? '') . '">' : '';
-            echo '<a class="iki-el-category" href="' . $url . '">' . $img . '<h3>' . esc_html($item['name'] ?? '') . '</h3>' . (!empty($item['caption']) ? '<span>' . esc_html($item['caption']) . '</span>' : '') . '</a>';
+            echo '<a class="cat-card" href="' . $url . '">' . $img;
+            if (!empty($item['count'])) { echo '<span class="count">' . esc_html($item['count']) . '</span>'; }
+            echo '<h3>' . esc_html($item['name'] ?? '') . '</h3>';
+            if (!empty($item['caption'])) { echo '<div class="range">' . esc_html($item['caption']) . '</div>'; }
+            echo '</a>';
         }
-        echo '</div></div></section>';
+        echo '</div></div><div class="carousel-nav"><button class="round-arrow" type="button" data-iki-cat-prev="' . $id . '" aria-label="' . esc_attr__('Previous categories', 'iki-mall') . '">←</button><button class="round-arrow" type="button" data-iki-cat-next="' . $id . '" aria-label="' . esc_attr__('Next categories', 'iki-mall') . '">→</button></div></section>';
     }
 }
 
