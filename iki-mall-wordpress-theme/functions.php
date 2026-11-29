@@ -213,7 +213,7 @@ function iki_mall_import_products() {
         $product->set_sale_price($sale);
         $product->set_price($sale !== "" ? $sale : $regular);
         $product->set_manage_stock(false);
-        $in_stock = !isset($item["in_stock"]) || $item["in_stock"] !== false;
+        $in_stock = !isset($item["in_stock"]) || filter_var($item["in_stock"], FILTER_VALIDATE_BOOLEAN);
         $product->set_stock_status($in_stock ? "instock" : "outofstock");
         if (!empty($item["sku"])) { $product->set_sku(sanitize_text_field($item["sku"])); }
         $product->set_reviews_allowed(true);
