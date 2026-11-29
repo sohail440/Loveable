@@ -318,7 +318,9 @@ class IKI_Mall_Elementor_Why_Widget extends IKI_Mall_Elementor_Base {
         if (!empty($s['sentence'])) { echo '<div class="why-sentence reveal" style="margin-top:16px">' . wp_kses_post($s['sentence']) . '</div>'; }
         echo '<div class="counters">';
         foreach (($s['items'] ?? array()) as $item) {
-            echo '<div class="counter"><div class="num">' . esc_html($item['number'] ?? '') . esc_html($item['suffix'] ?? '') . '</div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
+            $count = absint($item['number'] ?? 0);
+            $suffix = $item['suffix'] ?? '';
+            echo '<div class="counter"><div class="num" data-iki-count="' . esc_attr($count) . '" data-iki-suffix="' . esc_attr($suffix) . '"></div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
         }
         echo '</div></div></section>';
     }
