@@ -7,4 +7,4 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<header id="site-header"></header>
+<header class="site" id="site-header"></header>
