@@ -551,3 +551,8 @@ nav.main li{list-style:none}
 .iki-el-layered-hero .hero-bg::after{background:rgba(10,10,10,var(--iki-overlay,.2))}
 .iki-el-layered-hero .hero-dots button{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.iki-el-layered-hero .hero-track{transition:none!important}.iki-el-layered-hero .hero-bg,.iki-el-layered-hero .hero-fg{will-change:auto}}
+
+.iki-el-testimonials .tst .photo img{width:100%;height:100%;object-fit:cover}
+.iki-el-testimonials .tst .prod img{width:100%;height:100%;object-fit:contain}
+.iki-el-testimonials .tst-nav{position:relative;z-index:2;display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.iki-el-testimonials .tst-track{will-change:transform}
