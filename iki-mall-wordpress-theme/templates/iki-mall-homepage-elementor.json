@@ -128,42 +128,48 @@
                 "caption": "Explore beauty essentials",
                 "link": {
                   "url": "/shop/"
-                }
+                },
+                "count": "Explore collection"
               },
               {
                 "name": "IKI Tech",
                 "caption": "Everyday technology",
                 "link": {
                   "url": "/shop/"
-                }
+                },
+                "count": "Explore collection"
               },
               {
                 "name": "IKI Fresh",
                 "caption": "Fresh picks for you",
                 "link": {
                   "url": "/shop/"
-                }
+                },
+                "count": "Explore collection"
               },
               {
                 "name": "IKI Care",
                 "caption": "Care for every day",
                 "link": {
                   "url": "/shop/"
-                }
+                },
+                "count": "Explore collection"
               },
               {
                 "name": "IKI Health",
                 "caption": "Health essentials",
                 "link": {
                   "url": "/shop/"
-                }
+                },
+                "count": "Explore collection"
               },
               {
                 "name": "IKI Customized",
                 "caption": "Made personal",
                 "link": {
                   "url": "/shop/"
-                }
+                },
+                "count": "Explore collection"
               }
             ]
           },
@@ -220,6 +226,8 @@
             "eyebrow": "LIMITED-TIME OFFER",
             "heading": "50% Off",
             "description": "Select Best Sellers",
+            "left_caption": "Portable Blender",
+            "right_caption": "Power Bank",
             "button_text": "Shop Deals",
             "button_link": {
               "url": "/shop/"
@@ -275,19 +283,27 @@
           "widgetType": "iki-mall-why",
           "settings": {
             "eyebrow": "WHY FROM US",
-            "heading": "A better way to shop for everyday essentials",
+            "sentence": "Experience genuine products, fast nationwide delivery and service that treats every order like our first.",
             "items": [
               {
-                "number": "7 days",
+                "number": "7",
+                "suffix": " days",
                 "label": "Easy returns"
               },
               {
-                "number": "Nationwide",
-                "label": "Cash on delivery"
+                "number": "100",
+                "suffix": "+",
+                "label": "Products to explore"
               },
               {
-                "number": "Checked",
-                "label": "Quality products"
+                "number": "24",
+                "suffix": "/7",
+                "label": "Customer support"
+              },
+              {
+                "number": "100",
+                "suffix": "%",
+                "label": "Carefully selected"
               }
             ]
           },
@@ -313,11 +329,13 @@
           "widgetType": "iki-mall-testimonials",
           "settings": {
             "heading": "Real reviews, real people",
+            "description": "Every review below was left by a verified IKI Mall customer.",
             "items": [
               {
                 "quote": "Great quality and quick delivery.",
                 "name": "Customer",
-                "meta": "Verified customer"
+                "meta": "Verified customer",
+                "rating": "5"
               }
             ]
           },
@@ -367,9 +385,15 @@
           "widgetType": "iki-mall-instagram",
           "settings": {
             "heading": "Follow @ikimall",
+            "card_heading": "Transform your everyday",
             "profile_link": {
               "url": "https://www.instagram.com/"
-            }
+            },
+            "button_text": "Shop Deals",
+            "button_link": {
+              "url": "/shop/"
+            },
+            "items": []
           },
           "elements": []
         }
