@@ -290,20 +290,22 @@ class IKI_Mall_Elementor_Why_Widget extends IKI_Mall_Elementor_Base {
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Content', 'iki-mall')));
         $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'WHY FROM US'));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'A better way to shop for everyday essentials'));
+        $this->add_control('sentence', array('label' => __('Intro sentence', 'iki-mall'), 'type' => \Elementor\Controls_Manager::WYSIWYG, 'default' => __('Experience genuine products, fast nationwide delivery and service that treats every order like our first.', 'iki-mall')));
         $rep = new \Elementor\Repeater();
-        $rep->add_control('number', array('label' => __('Number / value', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '7 days'));
-        $rep->add_control('label', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Easy returns'));
-        $this->add_control('items', array('label' => __('Highlights', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number'=>'7 days','label'=>'Easy returns'),array('number'=>'Nationwide','label'=>'Cash on delivery'),array('number'=>'Checked','label'=>'Quality products')), 'title_field' => '{{{ number }}}'));
+        $rep->add_control('number', array('label' => __('Number / value', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '7'));
+        $rep->add_control('suffix', array('label' => __('Suffix', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
+        $rep->add_control('label', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Day easy returns'));
+        $this->add_control('items', array('label' => __('Counters', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number'=>'7','label'=>'Day easy returns'),array('number'=>'100','suffix'=>'+','label'=>'Products to explore'),array('number'=>'24','suffix'=>'/7','label'=>'Customer support'),array('number'=>'100','suffix'=>'%','label'=>'Carefully selected')), 'title_field' => '{{{ number }}} {{{ suffix }}}'));
         $this->end_controls_section();
     }
     protected function render() {
         $s = $this->get_settings_for_display();
         echo '<section class="iki-el-why"><div class="wrap">';
-        $this->section_heading($s['eyebrow'] ?? '', $s['heading'] ?? '');
-        echo '<div class="iki-el-stats">';
+        if (!empty($s['eyebrow'])) { echo '<span class="eyebrow reveal">' . esc_html($s['eyebrow']) . '</span>'; }
+        if (!empty($s['sentence'])) { echo '<p class="why-sentence reveal" style="margin-top:16px">' . wp_kses_post($s['sentence']) . '</p>'; }
+        echo '<div class="counters">';
         foreach (($s['items'] ?? array()) as $item) {
-            echo '<div class="iki-el-stat"><strong>' . esc_html($item['number'] ?? '') . '</strong><span>' . esc_html($item['label'] ?? '') . '</span></div>';
+            echo '<div class="counter"><div class="num">' . esc_html($item['number'] ?? '') . esc_html($item['suffix'] ?? '') . '</div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
         }
         echo '</div></div></section>';
     }
