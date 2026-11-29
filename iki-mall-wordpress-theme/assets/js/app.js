@@ -96,9 +96,12 @@
     });
   }
   function posts() {
-    var localPromise = getJSON('data/posts.json').then(function (data) {
+    var localPromise = Promise.all([getJSON('data/posts.json'), assets()]).then(function (values) {
+      var data = values[0], manifest = values[1];
       return firstArray(data, ['posts', 'items']).map(function (p) {
-        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.image_url || p.cover || p.thumbnail || ''), topic: p.topic || p.category || '', url: p.url || p.link || (p.slug ? window.location.origin + '/blog/?post=' + encodeURIComponent(p.slug) : ''), date: p.date || '', excerpt: p.excerpt || '', content: p.content || p.body || '' };
+        var imageRef = p.image || p.image_url || p.cover || p.thumbnail || '', mapped = manifest && manifest[imageRef];
+        if (mapped && typeof mapped === 'object') mapped = mapped.url || mapped.src || mapped.path || '';
+        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(mapped || imageRef), topic: p.topic || p.category || '', url: p.url || p.link || (p.slug ? window.location.origin + '/blog/?post=' + encodeURIComponent(p.slug) : ''), date: p.date || '', excerpt: p.excerpt || '', content: p.content || p.body || '' };
       });
     }).catch(function () { return []; });
     var wordpressPromise = fetch(window.location.origin + '/wp-json/wp/v2/posts?per_page=12&_embed')
