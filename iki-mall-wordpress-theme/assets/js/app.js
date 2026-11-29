@@ -126,6 +126,33 @@
 
 
 
+
+  function initElementorCounters() {
+    var nodes = document.querySelectorAll('.iki-el-why [data-iki-count]:not([data-iki-counted])');
+    function animate(el) {
+      if (el.getAttribute('data-iki-counted')) return;
+      el.setAttribute('data-iki-counted', '1');
+      var target = Math.max(0, parseInt(el.getAttribute('data-iki-count'), 10) || 0);
+      var suffix = el.getAttribute('data-iki-suffix') || '';
+      var digits = String(target);
+      el.innerHTML = digits.split('').map(function (digit) {
+        var column = '';
+        for (var i = 0; i <= 9; i++) column += '<b>' + i + '</b>';
+        return '<span class="digit"><span data-d="' + digit + '">' + column + '</span></span>';
+      }).join('') + (suffix ? '<span>' + esc(suffix) + '</span>' : '');
+      requestAnimationFrame(function () {
+        el.querySelectorAll('.digit > span').forEach(function (column, index) {
+          window.setTimeout(function () { column.style.transform = 'translateY(-' + column.getAttribute('data-d') + 'em)'; }, index * 90);
+        });
+      });
+    }
+    if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(nodes, animate); return; }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) { animate(entry.target); observer.unobserve(entry.target); } });
+    }, { threshold: .4 });
+    Array.prototype.forEach.call(nodes, function (node) { observer.observe(node); });
+  }
+
   function initTestimonialCarousels() {
     Array.prototype.forEach.call(document.querySelectorAll('.iki-el-testimonials:not([data-iki-tst-ready])'), function (section) {
       var track = section.querySelector('.tst-track'), prev = section.querySelector('[data-iki-tst-prev]'), next = section.querySelector('[data-iki-tst-next]');
@@ -239,8 +266,8 @@
     esc: esc, fmt: money, stars: stars, initials: initials, flipBtn: flipBtn, toast: toast,
     initReveals: initReveals, cardHTML: cardHTML, simpleCardHTML: cardHTML,
     products: products, assets: assets, settings: settings, site: site, posts: posts,
-    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels, initTestimonialCarousels: initTestimonialCarousels
+    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels, initTestimonialCarousels: initTestimonialCarousels, initElementorCounters: initElementorCounters
   };
-  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); });
-  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); });
+  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initElementorCounters(); });
+  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initElementorCounters(); });
 })(window, document);
