@@ -73,7 +73,7 @@ get_header();
     if (!p) { $('p-name').textContent = 'Product not found'; return; }
     product = p;
     document.title = p.name + ' — IKI Mall';
-    $('p-img').src = p.image; $('p-img').alt = p.name;
+    if (p.image) { $('p-img').src = p.image; $('p-img').alt = p.name; } else { $('p-img').parentElement.style.display = 'none'; }
     $('p-name').textContent = p.name;
     $('p-price').innerHTML = IKI.fmt(p.price) + (p.regular_price > p.price ? '<s>' + IKI.fmt(p.regular_price) + '</s>' : '');
     $('p-stars').innerHTML = IKI.stars(p.rating) + ' <span style="color:var(--muted);font-size:13px">(' + (p.reviews || 0) + ' reviews)</span>';
