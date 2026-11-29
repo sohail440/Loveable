@@ -124,6 +124,29 @@
     window.setTimeout(function () { el.classList.remove('show'); }, 2600);
   }
 
+
+  function initCategoryCarousels() {
+    Array.prototype.forEach.call(document.querySelectorAll('.iki-el-category-carousel:not([data-iki-carousel-ready])'), function (section) {
+      var track = section.querySelector('.cat-track'), prev = section.querySelector('[data-iki-cat-prev]'), next = section.querySelector('[data-iki-cat-next]');
+      if (!track || !track.children.length) return;
+      section.setAttribute('data-iki-carousel-ready', '1');
+      var position = 0;
+      function move(direction) {
+        var card = track.querySelector('.cat-card');
+        if (!card) return;
+        var style = window.getComputedStyle(track), gap = parseFloat(style.columnGap || style.gap) || 20;
+        var width = card.getBoundingClientRect().width + gap;
+        var visible = Math.max(1, Math.floor(track.parentElement.getBoundingClientRect().width / width));
+        var max = Math.max(0, track.children.length - visible);
+        position = Math.max(0, Math.min(max, position + direction));
+        track.style.transform = 'translate3d(' + (-position * width) + 'px,0,0)';
+      }
+      if (prev) prev.addEventListener('click', function () { move(-1); });
+      if (next) next.addEventListener('click', function () { move(1); });
+      window.addEventListener('resize', function () { move(0); });
+    });
+  }
+
   function initElementorHeroes() {
     Array.prototype.forEach.call(document.querySelectorAll('.iki-el-layered-hero:not([data-iki-ready])'), function (hero) {
       var track = hero.querySelector('.hero-track');
@@ -197,8 +220,8 @@
     esc: esc, fmt: money, stars: stars, initials: initials, flipBtn: flipBtn, toast: toast,
     initReveals: initReveals, cardHTML: cardHTML, simpleCardHTML: cardHTML,
     products: products, assets: assets, settings: settings, site: site, posts: posts,
-    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes
+    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels
   };
-  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); });
-  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); });
+  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); });
+  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); });
 })(window, document);
