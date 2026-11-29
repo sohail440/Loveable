@@ -223,14 +223,16 @@
   }
   var cart = {
     add: function (slug, quantity) {
-      products().then(function (items) {
-        var p = items.find(function (item) { return item.slug === slug; });
-        if (p && p.id) {
-          var url = new URL(productURL(p), window.location.origin);
-          url.searchParams.set('add-to-cart', p.id); url.searchParams.set('quantity', Math.max(1, Number(quantity) || 1));
-          window.location.href = url.toString();
-        } else { toast('Product is not available in the WooCommerce catalogue yet.'); }
-      });
+      var endpoint = String(theme.restUrl || '/wp-json/iki-mall/v1/').replace(/\/$/, '') + '/product/' + encodeURIComponent(slug);
+      fetch(endpoint, { credentials: 'same-origin' }).then(function (response) {
+        if (!response.ok) throw new Error('Product is not available in the WooCommerce catalogue yet.');
+        return response.json();
+      }).then(function (data) {
+        var url = new URL(data.permalink || productURL({ slug: slug }), window.location.origin);
+        url.searchParams.set('add-to-cart', data.id);
+        url.searchParams.set('quantity', Math.max(1, Number(quantity) || 1));
+        window.location.href = url.toString();
+      }).catch(function (error) { toast(error.message || 'Unable to add this product to cart.'); });
     }
   };
   window.IKI = {
