@@ -251,3 +251,61 @@ class IKI_Mall_Elementor_Blog_Widget extends IKI_Mall_Elementor_Base {
         wp_reset_postdata();
     }
 }
+
+/** Editable "Why IKI" value proposition section. */
+class IKI_Mall_Elementor_Why_Widget extends IKI_Mall_Elementor_Base {
+    public function get_name() { return 'iki-mall-why'; }
+    public function get_title() { return __('IKI Why Choose Us', 'iki-mall'); }
+    public function get_icon() { return 'eicon-check-circle'; }
+    protected function register_controls() {
+        $this->start_controls_section('content', array('label' => __('Content', 'iki-mall')));
+        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'WHY FROM US'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'A better way to shop for everyday essentials'));
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('number', array('label' => __('Number / value', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '7 days'));
+        $rep->add_control('label', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Easy returns'));
+        $this->add_control('items', array('label' => __('Highlights', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number'=>'7 days','label'=>'Easy returns'),array('number'=>'Nationwide','label'=>'Cash on delivery'),array('number'=>'Checked','label'=>'Quality products')), 'title_field' => '{{{ number }}}'));
+        $this->end_controls_section();
+    }
+    protected function render() {
+        $s = $this->get_settings_for_display();
+        echo '<section class="iki-el-why"><div class="wrap">';
+        $this->section_heading($s['eyebrow'] ?? '', $s['heading'] ?? '');
+        echo '<div class="iki-el-stats">';
+        foreach (($s['items'] ?? array()) as $item) {
+            echo '<div class="iki-el-stat"><strong>' . esc_html($item['number'] ?? '') . '</strong><span>' . esc_html($item['label'] ?? '') . '</span></div>';
+        }
+        echo '</div></div></section>';
+    }
+}
+
+/** Editable Instagram / social image strip. */
+class IKI_Mall_Elementor_Instagram_Widget extends IKI_Mall_Elementor_Base {
+    public function get_name() { return 'iki-mall-instagram'; }
+    public function get_title() { return __('IKI Instagram Gallery', 'iki-mall'); }
+    public function get_icon() { return 'eicon-gallery-masonry'; }
+    protected function register_controls() {
+        $this->start_controls_section('content', array('label' => __('Gallery', 'iki-mall')));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Follow @ikimall'));
+        $this->add_control('profile_link', array('label' => __('Instagram profile URL', 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL, 'placeholder' => 'https://instagram.com/'));
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('image', array('label' => __('Image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $rep->add_control('caption', array('label' => __('Alt text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'IKI Mall on Instagram'));
+        $this->add_control('items', array('label' => __('Gallery images', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'title_field' => '{{{ caption }}}'));
+        $this->end_controls_section();
+    }
+    protected function render() {
+        $s = $this->get_settings_for_display();
+        echo '<section class="iki-el-instagram"><div class="wrap">';
+        $this->section_heading('FOLLOW US', $s['heading'] ?? 'Follow @ikimall');
+        echo '<div class="iki-el-instagram-grid">';
+        foreach (($s['items'] ?? array()) as $item) {
+            if (empty($item['image']['url'])) { continue; }
+            $img = '<img loading="lazy" src="' . esc_url($item['image']['url']) . '" alt="' . esc_attr($item['caption'] ?? 'IKI Mall on Instagram') . '">';
+            if (!empty($s['profile_link']['url'])) {
+                echo '<a href="' . esc_url($s['profile_link']['url']) . '" target="' . (!empty($s['profile_link']['is_external']) ? '_blank' : '_self') . '" rel="noopener noreferrer">' . $img . '</a>';
+            } else { echo $img; }
+        }
+        echo '</div></div></section>';
+    }
+}
