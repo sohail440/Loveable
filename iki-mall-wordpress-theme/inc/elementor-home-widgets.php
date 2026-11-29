@@ -228,7 +228,7 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
                 if (isset($decoded['testimonials']) && is_array($decoded['testimonials'])) { $items = $decoded['testimonials']; }
                 elseif (isset($decoded['reviews']) && is_array($decoded['reviews'])) { $items = $decoded['reviews']; }
                 elseif (isset($decoded['items']) && is_array($decoded['items'])) { $items = $decoded['items']; }
-                elseif (is_array($decoded) && array_is_list($decoded)) { $items = $decoded; }
+                elseif (is_array($decoded) && (empty($decoded) || array_keys($decoded) === range(0, count($decoded) - 1))) { $items = $decoded; }
                 if ($items) { break; }
             }
         }
