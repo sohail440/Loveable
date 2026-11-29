@@ -242,6 +242,16 @@ function iki_mall_import_products() {
         if ($product_id && !$product->get_image_id() && (!empty($item["image"]) || !empty($item["image_url"]) || !empty($item["thumbnail"]))) {
             $image_value = $item["image"] ?? $item["image_url"] ?? $item["thumbnail"];
             $image = is_array($image_value) ? ($image_value["url"] ?? $image_value["src"] ?? "") : $image_value;
+            if (is_string($image) && !preg_match("#^https?://#i", $image) && !file_exists(get_template_directory() . "/" . ltrim($image, "/"))) {
+                $manifest_file = get_template_directory() . "/data/assets.json";
+                if (file_exists($manifest_file)) {
+                    $manifest = json_decode(file_get_contents($manifest_file), true);
+                    if (is_array($manifest) && isset($manifest[$image])) {
+                        $mapped = $manifest[$image];
+                        $image = is_array($mapped) ? ($mapped["url"] ?? $mapped["src"] ?? $mapped["path"] ?? "") : $mapped;
+                    }
+                }
+            }
             $image_id = 0;
             if (is_string($image) && preg_match("#^https?://#i", $image)) {
                 require_once ABSPATH . "wp-admin/includes/media.php";
