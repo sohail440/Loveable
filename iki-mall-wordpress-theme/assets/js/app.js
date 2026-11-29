@@ -43,8 +43,11 @@
     var visual = image ? '<img loading="lazy" src="' + esc(assetURL(image)) + '" alt="' + esc(p.name) + '">' : '<span class="pi-placeholder" aria-hidden="true"></span>';
     return '<article class="pcard"><a href="' + esc(productURL(p)) + '"><div class="pi">' + visual + '</div><div class="pb"><h3>' + esc(p.name) + '</h3><div class="price">' + money(price) + (regular > price ? ' <s>' + money(regular) + '</s>' : '') + '</div>' + stars(p.rating) + '</div></a></article>';
   }
-  function normaliseProduct(p) {
-    var image = p.image || p.image_url || p.thumbnail || (p.images && p.images[0] && (p.images[0].src || p.images[0].url)) || '';
+  function normaliseProduct(p, manifest) {
+    var imageRef = p.image || p.image_url || p.thumbnail || (p.images && p.images[0] && (p.images[0].src || p.images[0].url)) || '';
+    var mappedImage = manifest && manifest[imageRef];
+    if (mappedImage && typeof mappedImage === 'object') mappedImage = mappedImage.url || mappedImage.src || mappedImage.path || '';
+    var image = mappedImage || imageRef;
     var cats = (p.categories || []).map(function (c) { return typeof c === 'string' ? c : c.name; }).filter(Boolean);
     return {
       id: p.id, slug: p.slug || '', name: p.name || '', image: assetURL(image),
@@ -59,8 +62,9 @@
     };
   }
   function products() {
-    return getJSON('data/products.json').then(function (data) {
-      var local = firstArray(data, ['products', 'items']).map(normaliseProduct);
+    return Promise.all([getJSON('data/products.json'), assets()]).then(function (values) {
+      var data = values[0], manifest = values[1];
+      var local = firstArray(data, ['products', 'items']).map(function (p) { return normaliseProduct(p, manifest); });
       if (local.length) return local;
       throw new Error('No local products');
     }).catch(function () {
