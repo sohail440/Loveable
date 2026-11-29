@@ -538,3 +538,11 @@ nav.main li{list-style:none}
 .iki-el-instagram-grid a:hover img{transform:scale(.97)}
 .iki-el-why .sec-head{max-width:900px}
 @media(max-width:820px){.iki-el-instagram-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+
+.iki-el-products .grid{grid-template-columns:repeat(var(--iki-product-columns,4),minmax(0,1fr))}
+.iki-el-products .pcard .pi{background:#f6f6f6;overflow:hidden}
+.iki-el-products .pcard .pi img{width:100%;aspect-ratio:1/1;object-fit:contain;transition:transform .55s var(--ease)}
+.iki-el-products .pcard:hover .pi img{transform:scale(1.045)}
+@media(max-width:1080px){.iki-el-products .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.iki-el-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.iki-el-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
