@@ -20,6 +20,8 @@ function iki_mall_setup() {
     register_nav_menus(array(
         "primary" => __("Primary Menu", "iki-mall"),
         "footer"  => __("Footer Menu", "iki-mall"),
+        "footer_shop" => __("Footer Shop Links", "iki-mall"),
+        "footer_help" => __("Footer Help Links", "iki-mall"),
     ));
 }
 add_action("after_setup_theme", "iki_mall_setup");
