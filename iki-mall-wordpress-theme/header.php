@@ -9,9 +9,9 @@
 <?php wp_body_open(); ?>
 <header class="site always-solid" id="site-header">
   <div class="bar">
-    <a class="logo" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>">
-      <?php if (has_custom_logo()) { the_custom_logo(); } else { echo esc_html(get_bloginfo('name') ?: 'IKI MALL'); } ?>
-    </a>
+    <div class="logo">
+      <?php if (has_custom_logo()) { the_custom_logo(); } else { echo '<a href="' . esc_url(home_url('/')) . '" rel="home">' . esc_html(get_bloginfo('name') ?: 'IKI MALL') . '</a>'; } ?>
+    </div>
     <nav class="main" aria-label="<?php esc_attr_e('Primary navigation', 'iki-mall'); ?>">
       <?php wp_nav_menu(array('theme_location'=>'primary','container'=>false,'items_wrap'=>'%3$s','fallback_cb'=>'iki_mall_primary_menu_fallback','depth'=>1)); ?>
     </nav>
