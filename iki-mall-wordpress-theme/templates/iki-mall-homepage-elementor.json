@@ -1,0 +1,376 @@
+{
+  "version": "0.4",
+  "title": "IKI Mall Homepage",
+  "type": "page",
+  "content": [
+    {
+      "id": "a1000001",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000001",
+          "elType": "widget",
+          "widgetType": "iki-mall-hero",
+          "settings": {
+            "eyebrow": "NEW SEASON",
+            "heading": "Quality for everyday life",
+            "description": "Discover carefully selected essentials for your everyday routine.",
+            "button_text": "Shop Now",
+            "button_link": {
+              "url": "/shop/",
+              "is_external": false,
+              "nofollow": false
+            }
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000002",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000002",
+          "elType": "widget",
+          "widgetType": "iki-mall-marquee",
+          "settings": {
+            "items": [
+              {
+                "text": "Free Shipping on Orders Over Rs 5,000"
+              },
+              {
+                "text": "Cash on Delivery Nationwide"
+              },
+              {
+                "text": "New Arrivals Just Dropped"
+              },
+              {
+                "text": "Easy 7-Day Returns"
+              }
+            ]
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000003",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000003",
+          "elType": "widget",
+          "widgetType": "iki-mall-categories",
+          "settings": {
+            "heading": "Shop by categories",
+            "items": [
+              {
+                "name": "IKI Beauty",
+                "caption": "Explore beauty essentials",
+                "link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "IKI Tech",
+                "caption": "Everyday technology",
+                "link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "IKI Fresh",
+                "caption": "Fresh picks for you",
+                "link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "IKI Care",
+                "caption": "Care for every day",
+                "link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "IKI Health",
+                "caption": "Health essentials",
+                "link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "IKI Customized",
+                "caption": "Made personal",
+                "link": {
+                  "url": "/shop/"
+                }
+              }
+            ]
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000004",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000004",
+          "elType": "widget",
+          "widgetType": "iki-mall-section",
+          "settings": {
+            "eyebrow": "HIGH QUALITY",
+            "heading": "Quality you can feel, every day",
+            "body": "From skincare that works in the Karachi heat to everyday tech essentials, every product at IKI Mall is selected with care.",
+            "button_text": "Explore",
+            "button_link": {
+              "url": "/shop/"
+            }
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000005",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000005",
+          "elType": "widget",
+          "widgetType": "iki-mall-offer",
+          "settings": {
+            "eyebrow": "LIMITED-TIME OFFER",
+            "heading": "50% Off",
+            "description": "Select Best Sellers",
+            "button_text": "Shop Deals",
+            "button_link": {
+              "url": "/shop/"
+            }
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000006",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000006",
+          "elType": "widget",
+          "widgetType": "iki-mall-products",
+          "settings": {
+            "eyebrow": "BEST SELLERS",
+            "heading": "Loved across Pakistan",
+            "description": "Our highest-rated products, ranked by real customer reviews.",
+            "limit": 8,
+            "columns": "4",
+            "orderby": "rating"
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000007",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000007",
+          "elType": "widget",
+          "widgetType": "iki-mall-why",
+          "settings": {
+            "eyebrow": "WHY FROM US",
+            "heading": "A better way to shop for everyday essentials",
+            "items": [
+              {
+                "number": "7 days",
+                "label": "Easy returns"
+              },
+              {
+                "number": "Nationwide",
+                "label": "Cash on delivery"
+              },
+              {
+                "number": "Checked",
+                "label": "Quality products"
+              }
+            ]
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000008",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000008",
+          "elType": "widget",
+          "widgetType": "iki-mall-testimonials",
+          "settings": {
+            "heading": "Real reviews, real people",
+            "items": [
+              {
+                "quote": "Great quality and quick delivery.",
+                "name": "Customer",
+                "meta": "Verified customer"
+              }
+            ]
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000009",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000009",
+          "elType": "widget",
+          "widgetType": "iki-mall-blog",
+          "settings": {
+            "heading": "Guides & stories",
+            "count": 3
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000010",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000010",
+          "elType": "widget",
+          "widgetType": "iki-mall-instagram",
+          "settings": {
+            "heading": "Follow @ikimall",
+            "profile_link": {
+              "url": "https://www.instagram.com/"
+            }
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000011",
+      "elType": "container",
+      "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "width": {
+          "unit": "%",
+          "size": 100
+        }
+      },
+      "elements": [
+        {
+          "id": "b1000011",
+          "elType": "widget",
+          "widgetType": "iki-mall-membership",
+          "settings": {
+            "eyebrow": "MEMBERSHIP",
+            "heading": "Unlock savings made just for you",
+            "description": "Exclusive perks, early access to new arrivals and member-only offers — straight to your phone.",
+            "button_text": "Join Now",
+            "button_link": {
+              "url": "/contact/"
+            }
+          },
+          "elements": []
+        }
+      ]
+    }
+  ],
+  "page_settings": {},
+  "metadata": {}
+}
