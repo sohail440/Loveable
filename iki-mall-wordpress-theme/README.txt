@@ -19,6 +19,8 @@ INSTALLATION
 
 ELEMENTOR
 - Elementor content is rendered from the WordPress page content, not embedded in a single HTML widget.
+- Import the starter homepage from templates/iki-mall-homepage-elementor.json using Elementor > Templates > Saved Templates > Import Templates. Insert the imported IKI Mall Homepage template into the Home page, then set that page as the static homepage in Settings > Reading.
+- The imported homepage contains 11 separate editable IKI widgets; each section is independently movable and editable. Set its images and links in Elementor after importing.
 - The IKI Mall category in Elementor includes:
   * IKI Hero Banner: editable background/product images, heading, copy, overlay, text colour and CTA.
   * IKI Announcement Marquee: repeatable announcement text items.
