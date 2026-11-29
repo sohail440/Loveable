@@ -48,7 +48,7 @@ function iki_mall_scripts() {
     $app = get_template_directory() . "/assets/js/app.js";
     if (file_exists($app) && !is_admin()) {
         wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), filemtime($app), false);
-        wp_localize_script("iki-app", "ikiMallTheme", array("themeUrl" => get_template_directory_uri(), "ajaxUrl" => admin_url("admin-ajax.php"), "contactNonce" => wp_create_nonce("iki_mall_contact")));
+        wp_localize_script("iki-app", "ikiMallTheme", array("themeUrl" => get_template_directory_uri(), "ajaxUrl" => admin_url("admin-ajax.php"), "contactNonce" => wp_create_nonce("iki_mall_contact"), "restUrl" => rest_url("iki-mall/v1/")));
     }
 }
 add_action("wp_enqueue_scripts", "iki_mall_scripts");
@@ -265,3 +265,21 @@ function iki_mall_import_products() {
     exit;
 }
 add_action("admin_post_iki_mall_import_products", "iki_mall_import_products");
+
+
+/** Public read-only lookup used to map IKI JSON slugs to real WooCommerce product IDs. */
+function iki_mall_register_product_lookup_route() {
+    register_rest_route("iki-mall/v1", "/product/(?P<slug>[a-z0-9-]+)", array(
+        "methods" => "GET",
+        "callback" => function($request) {
+            $slug = sanitize_title($request["slug"]);
+            $post = get_page_by_path($slug, OBJECT, "product");
+            if (!$post) { return new WP_Error("iki_product_not_found", __("Product not found.", "iki-mall"), array("status" => 404)); }
+            $product = wc_get_product($post->ID);
+            if (!$product) { return new WP_Error("iki_product_unavailable", __("Product is unavailable.", "iki-mall"), array("status" => 404)); }
+            return array("id" => $product->get_id(), "permalink" => get_permalink($product->get_id()));
+        },
+        "permission_callback" => "__return_true",
+    ));
+}
+add_action("rest_api_init", "iki_mall_register_product_lookup_route");
