@@ -20,15 +20,49 @@
           "elType": "widget",
           "widgetType": "iki-mall-hero",
           "settings": {
-            "eyebrow": "NEW SEASON",
-            "heading": "Quality for everyday life",
-            "description": "Discover carefully selected essentials for your everyday routine.",
-            "button_text": "Shop Now",
-            "button_link": {
-              "url": "/shop/",
-              "is_external": false,
-              "nofollow": false
-            }
+            "overlay": {
+              "unit": "%",
+              "size": 20
+            },
+            "slides": [
+              {
+                "name": "Hero slide 1",
+                "title": "Quality for everyday life",
+                "pill": "NEW ARRIVAL",
+                "callout": "Carefully selected essentials",
+                "button_text": "Shop Now",
+                "button_link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "Hero slide 2",
+                "title": "Everyday essentials, reimagined",
+                "pill": "BEST SELLER",
+                "button_text": "Shop Now",
+                "button_link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "Hero slide 3",
+                "title": "Made for your daily routine",
+                "pill": "JUST DROPPED",
+                "button_text": "Shop Now",
+                "button_link": {
+                  "url": "/shop/"
+                }
+              },
+              {
+                "name": "Hero slide 4",
+                "title": "Discover something better",
+                "pill": "EXPLORE IKI",
+                "button_text": "Shop Now",
+                "button_link": {
+                  "url": "/shop/"
+                }
+              }
+            ]
           },
           "elements": []
         }
