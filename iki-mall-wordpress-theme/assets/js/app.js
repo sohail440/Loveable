@@ -40,7 +40,8 @@
   function cardHTML(p) {
     var image = p.image || (p.images && p.images[0] && p.images[0].src) || '';
     var price = Number(p.price || 0), regular = Number(p.regular_price || 0);
-    return '<article class="pcard"><a href="' + esc(productURL(p)) + '"><div class="pi"><img loading="lazy" src="' + esc(assetURL(image)) + '" alt="' + esc(p.name) + '"></div><div class="pb"><h3>' + esc(p.name) + '</h3><div class="price">' + money(price) + (regular > price ? ' <s>' + money(regular) + '</s>' : '') + '</div>' + stars(p.rating) + '</div></a></article>';
+    var visual = image ? '<img loading="lazy" src="' + esc(assetURL(image)) + '" alt="' + esc(p.name) + '">' : '<span class="pi-placeholder" aria-hidden="true"></span>';
+    return '<article class="pcard"><a href="' + esc(productURL(p)) + '"><div class="pi">' + visual + '</div><div class="pb"><h3>' + esc(p.name) + '</h3><div class="price">' + money(price) + (regular > price ? ' <s>' + money(regular) + '</s>' : '') + '</div>' + stars(p.rating) + '</div></a></article>';
   }
   function normaliseProduct(p) {
     var image = p.image || (p.images && p.images[0] && (p.images[0].src || p.images[0].url)) || '';
