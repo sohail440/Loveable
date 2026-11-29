@@ -29,9 +29,10 @@ get_header();
 <script>
 (function () {
   var posts = [], active = 'All';
+  var postSlug = new URLSearchParams(location.search).get('post');
   function renderPills() {
     var topics = ['All'];
-    posts.forEach(function (p) { if (topics.indexOf(p.topic) < 0) topics.push(p.topic); });
+    posts.forEach(function (p) { if (p.topic && topics.indexOf(p.topic) < 0) topics.push(p.topic); });
     document.getElementById('topic-pills').innerHTML = topics.map(function (t) {
       return '<button class="' + (t === active ? 'on' : '') + '" data-t="' + IKI.esc(t) + '">' + IKI.esc(t) + '</button>';
     }).join('');
@@ -40,14 +41,26 @@ get_header();
     });
   }
   function render() {
+    var grid = document.getElementById('blog-grid');
+    if (postSlug) {
+      var post = posts.find(function (p) { return p.slug === postSlug; });
+      document.getElementById('topic-pills').style.display = 'none';
+      if (!post) { grid.innerHTML = '<div class="empty">Article not found. <a href="/blog/" style="text-decoration:underline">Back to all articles</a></div>'; return; }
+      var image = post.image ? '<img src="' + IKI.esc(post.image) + '" alt="' + IKI.esc(post.title) + '">' : '';
+      var body = IKI.esc(post.content || post.excerpt || '').replace(/\r?\n/g, '<br>');
+      document.querySelector('.page-hero').style.display = 'none';
+      grid.innerHTML = '<article><header class="article-hero">' + image + '<div class="cap"><div class="wrap"><span class="eyebrow">' + IKI.esc(post.topic || 'IKI MALL') + ' · ' + IKI.esc(post.date || '') + '</span><h1>' + IKI.esc(post.title) + '</h1></div></div></header><div class="article-body">' + (body ? '<p>' + body + '</p>' : '') + '<a href="/blog/" style="text-decoration:underline">← Back to all articles</a></div></article>';
+      document.title = post.title + ' — IKI Mall';
+      return;
+    }
     var list = active === 'All' ? posts : posts.filter(function (p) { return p.topic === active; });
-    document.getElementById('blog-grid').innerHTML = list.map(function (p) {
-      return '<article class="bcard reveal"><a href="' + IKI.esc(p.url || '/blog/') + '"><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '"></a>' +
+    grid.innerHTML = list.map(function (p) {
+      return '<article class="bcard reveal"><a href="' + IKI.esc(p.url || '/blog/') + '"><img loading="lazy" src="' + IKI.esc(p.image || '') + '" alt="' + IKI.esc(p.title) + '"></a>' +
         '<div class="bb"><span class="eyebrow">' + IKI.esc(p.topic) + ' · ' + IKI.esc(p.date) + '</span><h3><a href="' + IKI.esc(p.url || '/blog/') + '">' + IKI.esc(p.title) + '</a></h3><p>' + IKI.esc(p.excerpt) + '</p></div></article>';
     }).join('');
     IKI.initReveals();
   }
-  IKI.posts().then(function (list) { posts = list; renderPills(); render(); });
+  IKI.posts().then(function (list) { posts = list; if (!postSlug) renderPills(); render(); });
 })();
 </script>
 
