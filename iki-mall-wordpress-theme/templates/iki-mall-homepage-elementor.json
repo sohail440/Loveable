@@ -127,7 +127,7 @@
                 "name": "IKI Beauty",
                 "caption": "Explore beauty essentials",
                 "link": {
-                  "url": "/shop/"
+                  "url": "/shop/?product_cat=iki-beauty"
                 },
                 "count": "Explore collection"
               },
@@ -135,7 +135,7 @@
                 "name": "IKI Tech",
                 "caption": "Everyday technology",
                 "link": {
-                  "url": "/shop/"
+                  "url": "/shop/?product_cat=iki-tech"
                 },
                 "count": "Explore collection"
               },
@@ -143,7 +143,7 @@
                 "name": "IKI Fresh",
                 "caption": "Fresh picks for you",
                 "link": {
-                  "url": "/shop/"
+                  "url": "/shop/?product_cat=iki-fresh"
                 },
                 "count": "Explore collection"
               },
@@ -151,7 +151,7 @@
                 "name": "IKI Care",
                 "caption": "Care for every day",
                 "link": {
-                  "url": "/shop/"
+                  "url": "/shop/?product_cat=iki-care"
                 },
                 "count": "Explore collection"
               },
@@ -159,7 +159,7 @@
                 "name": "IKI Health",
                 "caption": "Health essentials",
                 "link": {
-                  "url": "/shop/"
+                  "url": "/shop/?product_cat=iki-health"
                 },
                 "count": "Explore collection"
               },
@@ -167,7 +167,7 @@
                 "name": "IKI Customized",
                 "caption": "Made personal",
                 "link": {
-                  "url": "/shop/"
+                  "url": "/shop/?product_cat=iki-customized"
                 },
                 "count": "Explore collection"
               }
@@ -291,19 +291,19 @@
                 "label": "Easy returns"
               },
               {
-                "number": "100",
-                "suffix": "+",
-                "label": "Products to explore"
+                "number": "Rs 5,000+",
+                "suffix": "",
+                "label": "Free shipping threshold"
               },
               {
-                "number": "24",
-                "suffix": "/7",
-                "label": "Customer support"
+                "number": "COD",
+                "suffix": "",
+                "label": "Cash on delivery"
               },
               {
-                "number": "100",
-                "suffix": "%",
-                "label": "Carefully selected"
+                "number": "Nationwide",
+                "suffix": "",
+                "label": "Delivery coverage"
               }
             ]
           },
@@ -330,14 +330,7 @@
           "settings": {
             "heading": "Real reviews, real people",
             "description": "Every review below was left by a verified IKI Mall customer.",
-            "items": [
-              {
-                "quote": "Great quality and quick delivery.",
-                "name": "Customer",
-                "meta": "Verified customer",
-                "rating": "5"
-              }
-            ]
+            "items": []
           },
           "elements": []
         }
