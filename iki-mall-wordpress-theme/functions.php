@@ -70,6 +70,24 @@ function iki_mall_register_elementor_widgets($widgets_manager) {
         if (class_exists("IKI_Mall_Elementor_Products_Widget")) {
             $widgets_manager->register(new IKI_Mall_Elementor_Products_Widget());
         }
+        $home_widget_file = get_template_directory() . "/inc/elementor-home-widgets.php";
+        if (file_exists($home_widget_file)) {
+            require_once $home_widget_file;
+            $home_widgets = array(
+                "IKI_Mall_Elementor_Hero_Widget",
+                "IKI_Mall_Elementor_Marquee_Widget",
+                "IKI_Mall_Elementor_Category_Cards_Widget",
+                "IKI_Mall_Elementor_Offer_Widget",
+                "IKI_Mall_Elementor_Stats_Widget",
+                "IKI_Mall_Elementor_Testimonials_Widget",
+                "IKI_Mall_Elementor_Membership_Widget",
+            );
+            foreach ($home_widgets as $home_widget) {
+                if (class_exists($home_widget)) {
+                    $widgets_manager->register(new $home_widget());
+                }
+            }
+        }
     }
 }
 add_action("elementor/widgets/register", "iki_mall_register_elementor_widgets");
