@@ -566,3 +566,6 @@ nav.main li{list-style:none}
 .iki-el-instagram .insta-strip>a{display:block;flex:0 0 auto}
 .iki-el-instagram .insta-strip>a img{display:block}
 @media(max-width:820px){.iki-el-membership.membership img.bg{height:440px}}
+
+.pi-placeholder{display:block;width:100%;aspect-ratio:1;background:linear-gradient(135deg,#f4f4f4,#e7e7e7)}
+.iki-el-products .pcard .pi-placeholder{aspect-ratio:1}
