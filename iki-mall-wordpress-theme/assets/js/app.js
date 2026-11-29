@@ -43,7 +43,7 @@
     var visual = image ? '<img loading="lazy" src="' + esc(assetURL(image)) + '" alt="' + esc(p.name) + '">' : '<span class="pi-placeholder" aria-hidden="true"></span>';
     return '<article class="pcard"><a href="' + esc(productURL(p)) + '"><div class="pi">' + visual + '</div><div class="pb"><h3>' + esc(p.name) + '</h3><div class="price">' + money(price) + (regular > price ? ' <s>' + money(regular) + '</s>' : '') + '</div>' + stars(p.rating) + '</div></a></article>';
   }
-  function numericPrice(value) { var n = parseFloat(String(value == null ? 0 : value).replace(/,/g, '').replace(/[^0-9.-]/g, '')); return isFinite(n) ? n : 0; }
+  function numericPrice(value) { var raw = String(value == null ? 0 : value).replace(/,/g, '').replace(/[^0-9.-]/g, ''); if (raw.charAt(0) === '.' && raw.length > 3) raw = raw.slice(1); var n = parseFloat(raw); return isFinite(n) ? n : 0; }
   function normaliseProduct(p, manifest) {
     var imageRef = p.image || p.image_url || p.thumbnail || (p.images && p.images[0] && (p.images[0].src || p.images[0].url)) || '';
     var mappedImage = manifest && manifest[imageRef];
