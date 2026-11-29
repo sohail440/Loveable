@@ -7,6 +7,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php if (!function_exists("elementor_theme_do_location") || !elementor_theme_do_location("header")) : ?>
 <header class="site always-solid" id="site-header">
   <div class="bar">
     <div class="logo">
@@ -30,3 +31,4 @@
   </div>
   <div class="iki-mobile-menu" id="iki-mobile-menu" hidden><?php wp_nav_menu(array("theme_location"=>"primary","container"=>false,"fallback_cb"=>"iki_mall_primary_menu_fallback","depth"=>1)); ?></div>
 </header>
+<?php endif; ?>
