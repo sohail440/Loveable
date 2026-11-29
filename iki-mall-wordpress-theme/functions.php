@@ -140,3 +140,128 @@ function iki_mall_handle_contact_form() {
 }
 add_action("wp_ajax_iki_mall_contact", "iki_mall_handle_contact_form");
 add_action("wp_ajax_nopriv_iki_mall_contact", "iki_mall_handle_contact_form");
+
+
+/** WooCommerce catalogue importer for the bundled IKI products JSON. */
+function iki_mall_add_catalogue_import_page() {
+    if (class_exists("WooCommerce")) {
+        add_submenu_page("woocommerce", __("Import IKI Mall Catalogue", "iki-mall"), __("Import IKI Mall Catalogue", "iki-mall"), "manage_woocommerce", "iki-mall-import", "iki_mall_render_catalogue_import_page");
+    }
+}
+add_action("admin_menu", "iki_mall_add_catalogue_import_page");
+
+function iki_mall_catalogue_data() {
+    $file = get_template_directory() . "/data/products.json";
+    if (!file_exists($file) || !is_readable($file)) { return new WP_Error("iki_data_missing", __("The bundled data/products.json file is missing. Rebuild the theme ZIP so the data archive is extracted.", "iki-mall")); }
+    $decoded = json_decode(file_get_contents($file), true);
+    if (json_last_error() !== JSON_ERROR_NONE) { return new WP_Error("iki_data_invalid", __("The bundled products JSON file could not be read.", "iki-mall")); }
+    if (isset($decoded["products"]) && is_array($decoded["products"])) { $decoded = $decoded["products"]; }
+    if (!is_array($decoded)) { return new WP_Error("iki_data_invalid", __("The products file does not contain a product list.", "iki-mall")); }
+    return $decoded;
+}
+
+function iki_mall_render_catalogue_import_page() {
+    if (!current_user_can("manage_woocommerce")) { return; }
+    $products = iki_mall_catalogue_data();
+    echo '<div class="wrap"><h1>' . esc_html__("Import IKI Mall Catalogue", "iki-mall") . '</h1>';
+    if (is_wp_error($products)) {
+        echo '<div class="notice notice-error"><p>' . esc_html($products->get_error_message()) . '</p></div>';
+    } else {
+        echo '<p>' . esc_html(sprintf(__("%d products are ready to import into WooCommerce.", "iki-mall"), count($products))) . '</p>';
+        echo '<p>' . esc_html__("Upload the original image assets into the theme /assets/ folder before importing if you want product images attached automatically.", "iki-mall") . '</p>';
+        echo '<form method="post" action="' . esc_url(admin_url("admin-post.php")) . '">';
+        echo '<input type="hidden" name="action" value="iki_mall_import_products">';
+        wp_nonce_field("iki_mall_import_products");
+        submit_button(__("Import / Update Products", "iki-mall"));
+        echo '</form>';
+    }
+    if (isset($_GET["iki_imported"])) {
+        echo '<div class="notice notice-success"><p>' . esc_html(sprintf(__("Catalogue import finished: %d products imported or updated.", "iki-mall"), absint($_GET["iki_imported"]))) . '</p></div>';
+    }
+    echo '</div>';
+}
+
+function iki_mall_import_products() {
+    if (!current_user_can("manage_woocommerce")) { wp_die(esc_html__("You are not allowed to import products.", "iki-mall")); }
+    check_admin_referer("iki_mall_import_products");
+    if (!class_exists("WooCommerce")) { wp_die(esc_html__("WooCommerce must be active before importing products.", "iki-mall")); }
+    $items = iki_mall_catalogue_data();
+    if (is_wp_error($items)) { wp_die(esc_html($items->get_error_message())); }
+
+    $imported = 0;
+    foreach ($items as $item) {
+        if (!is_array($item) || empty($item["name"])) { continue; }
+        $slug = !empty($item["slug"]) ? sanitize_title($item["slug"]) : sanitize_title($item["name"]);
+        if (!$slug) { continue; }
+        $existing = get_page_by_path($slug, OBJECT, "product");
+        $product = $existing ? wc_get_product($existing->ID) : new WC_Product_Simple();
+        if (!$product) { $product = new WC_Product_Simple(); }
+
+        $price = isset($item["price"]) ? wc_format_decimal($item["price"]) : "";
+        $regular = isset($item["regular_price"]) ? wc_format_decimal($item["regular_price"]) : $price;
+        $sale = isset($item["sale_price"]) ? wc_format_decimal($item["sale_price"]) : "";
+        if ($sale === "" && $regular !== "" && $price !== "" && (float) $price < (float) $regular) { $sale = $price; }
+        if ($regular === "" && $price !== "") { $regular = $price; }
+
+        $product->set_name(sanitize_text_field($item["name"]));
+        $product->set_slug($slug);
+        $product->set_status("publish");
+        $product->set_catalog_visibility("visible");
+        $product->set_description(isset($item["description"]) ? wp_kses_post($item["description"]) : "");
+        $product->set_short_description(isset($item["short"]) ? wp_kses_post($item["short"]) : (isset($item["short_description"]) ? wp_kses_post($item["short_description"]) : ""));
+        if ($regular !== "") { $product->set_regular_price($regular); }
+        $product->set_sale_price($sale);
+        $product->set_price($sale !== "" ? $sale : $regular);
+        $product->set_manage_stock(false);
+        $in_stock = !isset($item["in_stock"]) || $item["in_stock"] !== false;
+        $product->set_stock_status($in_stock ? "instock" : "outofstock");
+        if (!empty($item["sku"])) { $product->set_sku(sanitize_text_field($item["sku"])); }
+        $product->set_reviews_allowed(true);
+
+        $category_names = array();
+        if (!empty($item["category"]) && is_string($item["category"])) { $category_names[] = $item["category"]; }
+        if (!empty($item["categories"]) && is_array($item["categories"])) {
+            foreach ($item["categories"] as $category) {
+                $category_names[] = is_array($category) ? ($category["name"] ?? "") : $category;
+            }
+        }
+        $term_ids = array();
+        foreach (array_unique(array_filter($category_names)) as $category_name) {
+            $term = term_exists($category_name, "product_cat");
+            if (!$term) { $term = wp_insert_term(sanitize_text_field($category_name), "product_cat"); }
+            if (!is_wp_error($term)) { $term_ids[] = (int) (is_array($term) ? $term["term_id"] : $term); }
+        }
+        if ($term_ids) { $product->set_category_ids(array_values(array_unique($term_ids))); }
+        $product_id = $product->save();
+
+        if ($product_id && !$product->get_image_id() && !empty($item["image"])) {
+            $image = is_array($item["image"]) ? ($item["image"]["url"] ?? $item["image"]["src"] ?? "") : $item["image"];
+            $image_id = 0;
+            if (is_string($image) && preg_match("#^https?://#i", $image)) {
+                require_once ABSPATH . "wp-admin/includes/media.php";
+                require_once ABSPATH . "wp-admin/includes/file.php";
+                require_once ABSPATH . "wp-admin/includes/image.php";
+                $sideloaded = media_sideload_image(esc_url_raw($image), $product_id, null, "id");
+                if (!is_wp_error($sideloaded)) { $image_id = (int) $sideloaded; }
+            } elseif (is_string($image)) {
+                $relative = ltrim(str_replace(array("../", "..\\\\"), "", $image), "/");
+                $file = wp_normalize_path(get_template_directory() . "/" . $relative);
+                $theme_dir = trailingslashit(wp_normalize_path(get_template_directory()));
+                if (strpos($file, $theme_dir) === 0 && file_exists($file)) {
+                    require_once ABSPATH . "wp-admin/includes/image.php";
+                    $type = wp_check_filetype(basename($file), null);
+                    $attachment_id = wp_insert_attachment(array("post_mime_type" => $type["type"], "post_title" => sanitize_file_name(pathinfo($file, PATHINFO_FILENAME)), "post_status" => "inherit"), $file, $product_id);
+                    if (!is_wp_error($attachment_id) && $attachment_id) {
+                        wp_update_attachment_metadata($attachment_id, wp_generate_attachment_metadata($attachment_id, $file));
+                        $image_id = (int) $attachment_id;
+                    }
+                }
+            }
+            if ($image_id) { $product->set_image_id($image_id); $product->save(); }
+        }
+        $imported++;
+    }
+    wp_safe_redirect(add_query_arg("iki_imported", $imported, admin_url("admin.php?page=iki-mall-import")));
+    exit;
+}
+add_action("admin_post_iki_mall_import_products", "iki_mall_import_products");
