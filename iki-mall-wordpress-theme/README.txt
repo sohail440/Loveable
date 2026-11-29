@@ -1,15 +1,35 @@
 IKI Mall WordPress Theme
 =========================
 
-Installation
-1. In WordPress, open Appearance > Themes > Add New > Upload Theme.
-2. Choose iki-mall-wordpress-theme.zip, then click Install Now.
-3. Activate IKI Mall.
-4. Create pages for Shop, Product, Cart, About, Contact, FAQ, and Blog.
-5. Assign each page its matching IKI Mall template under Page Attributes.
-6. Open Settings > Reading and set a static page as the homepage.
+REQUIREMENTS
+- WordPress 6.4+
+- PHP 7.4+
+- Elementor (free) for editable page content
+- WooCommerce for products, product archives, cart and checkout
 
-The theme bundle includes its templates, styles, JavaScript, product and blog
-JSON data, and local image assets. Update the files in data/ to change store
-content and contact details. Orders and contact messages use the same behavior
-as the supplied source; WhatsApp details are in data/settings.json.
+INSTALLATION
+1. Upload iki-mall-wordpress-theme.zip from Appearance > Themes > Add New.
+2. Activate IKI Mall.
+3. Install and activate Elementor and WooCommerce.
+4. Upload the supplied assets folder into this theme at /assets/ (keep the original folder structure).
+5. Keep the supplied data files in /data/; the legacy IKI front-end scripts read their JSON data from there.
+6. Create the required pages and assign the legacy IKI page templates only where you want to keep the original legacy layout.
+7. To build a page with Elementor, edit that page with Elementor and save. Elementor-built pages automatically render through the theme's Elementor content template.
+8. Set the homepage in Settings > Reading.
+
+ELEMENTOR
+- Elementor content is rendered from the WordPress page content, not embedded in a single HTML widget.
+- The IKI Mall category in Elementor includes:
+  * IKI Editorial Section: editable eyebrow, heading, text, image and button.
+  * IKI WooCommerce Products: live WooCommerce product query with editable count, columns, order and optional category slug.
+- Elementor Theme Builder core locations are registered for header/footer templates.
+- Existing IKI templates remain available as legacy fallbacks. They are not automatically converted into Elementor sections; rebuild a legacy page in Elementor to make its content editable.
+
+WOOCOMMERCE
+WooCommerce native rendering is enabled. Product catalog, single product, cart and checkout content use WooCommerce when the corresponding WooCommerce pages are assigned in WooCommerce settings.
+
+ASSETS AND DATA
+The images and banners are intentionally referenced by the existing IKI scripts and data. Upload the original assets later without renaming their files or changing the directory structure. Missing assets do not prevent installing the theme, but image-dependent legacy sections will not display correctly until assets are uploaded.
+
+PACKAGE
+The repository workflow builds a downloadable ZIP containing only this theme folder after changes are pushed to the elementor-conversion-work branch.
