@@ -59,7 +59,9 @@
   }
   function products() {
     return getJSON('data/products.json').then(function (data) {
-      return firstArray(data, ['products', 'items']).map(normaliseProduct);
+      var local = firstArray(data, ['products', 'items']).map(normaliseProduct);
+      if (local.length) return local;
+      throw new Error('No local products');
     }).catch(function () {
       return fetch(window.location.origin + '/wp-json/wc/store/v1/products?per_page=100')
         .then(function (r) { if (!r.ok) throw new Error('WooCommerce Store API unavailable'); return r.json(); })
@@ -70,7 +72,7 @@
   function assets() {
     return getJSON('data/assets.json').then(function (data) {
       var out = {};
-      Object.keys(data || {}).forEach(function (key) { out[key] = assetURL(data[key]); });
+      Object.keys(data || {}).forEach(function (key) { var value = data[key]; out[key] = assetURL(value && typeof value === 'object' ? (value.url || value.src || value.path || '') : value); });
       return out;
     }).catch(function () { return {}; });
   }
@@ -89,9 +91,11 @@
   }
   function posts() {
     return getJSON('data/posts.json').then(function (data) {
-      return firstArray(data, ['posts', 'items']).map(function (p) {
+      var local = firstArray(data, ['posts', 'items']).map(function (p) {
         return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.cover || ''), topic: p.topic || p.category || '', url: p.url || p.link || '', date: p.date || '', excerpt: p.excerpt || '' };
       });
+      if (local.length) return local;
+      throw new Error('No local posts');
     }).catch(function () {
       return fetch(window.location.origin + '/wp-json/wp/v2/posts?per_page=3&_embed')
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
