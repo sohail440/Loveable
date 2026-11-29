@@ -546,3 +546,8 @@ nav.main li{list-style:none}
 @media(max-width:1080px){.iki-el-products .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.iki-el-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.iki-el-products .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.iki-el-layered-hero{touch-action:none}
+.iki-el-layered-hero .hero-bg::after{background:rgba(10,10,10,var(--iki-overlay,.2))}
+.iki-el-layered-hero .hero-dots button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.iki-el-layered-hero .hero-track{transition:none!important}.iki-el-layered-hero .hero-bg,.iki-el-layered-hero .hero-fg{will-change:auto}}
