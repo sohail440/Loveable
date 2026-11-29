@@ -60,7 +60,7 @@ get_header();
 
 <script>
 (function () {
-  IKI.assets().then(function (a) { document.getElementById('contact-hero-img').src = a.contact_hero; });
+  IKI.assets().then(function (a) { if (a.contact_hero) document.getElementById('contact-hero-img').src = a.contact_hero; else document.getElementById('contact-hero-img').style.display = 'none'; });
   IKI.settings().then(function (s) {
     document.getElementById('c-email').textContent = s.email || '';
     document.getElementById('c-phone').textContent = s.phone || '';
