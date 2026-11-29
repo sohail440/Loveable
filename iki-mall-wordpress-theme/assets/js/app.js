@@ -43,6 +43,7 @@
     var visual = image ? '<img loading="lazy" src="' + esc(assetURL(image)) + '" alt="' + esc(p.name) + '">' : '<span class="pi-placeholder" aria-hidden="true"></span>';
     return '<article class="pcard"><a href="' + esc(productURL(p)) + '"><div class="pi">' + visual + '</div><div class="pb"><h3>' + esc(p.name) + '</h3><div class="price">' + money(price) + (regular > price ? ' <s>' + money(regular) + '</s>' : '') + '</div>' + stars(p.rating) + '</div></a></article>';
   }
+  function numericPrice(value) { var n = parseFloat(String(value == null ? 0 : value).replace(/,/g, '').replace(/[^0-9.-]/g, '')); return isFinite(n) ? n : 0; }
   function normaliseProduct(p, manifest) {
     var imageRef = p.image || p.image_url || p.thumbnail || (p.images && p.images[0] && (p.images[0].src || p.images[0].url)) || '';
     var mappedImage = manifest && manifest[imageRef];
@@ -51,8 +52,8 @@
     var cats = (p.categories || []).map(function (c) { return typeof c === 'string' ? c : c.name; }).filter(Boolean);
     return {
       id: p.id, slug: p.slug || '', name: p.name || '', image: assetURL(image),
-      price: Number(p.price || (p.prices && p.prices.price) || 0) / (p.prices && p.prices.currency_minor_unit != null ? Math.pow(10, Number(p.prices.currency_minor_unit)) : 1),
-      regular_price: Number(p.regular_price || (p.prices && p.prices.regular_price) || 0) / (p.prices && p.prices.currency_minor_unit != null ? Math.pow(10, Number(p.prices.currency_minor_unit)) : 1),
+      price: numericPrice(p.price || (p.prices && p.prices.price) || 0) / (p.prices && p.prices.currency_minor_unit != null ? Math.pow(10, Number(p.prices.currency_minor_unit)) : 1),
+      regular_price: numericPrice(p.regular_price || (p.prices && p.prices.regular_price) || 0) / (p.prices && p.prices.currency_minor_unit != null ? Math.pow(10, Number(p.prices.currency_minor_unit)) : 1),
       rating: Number(p.rating || p.average_rating || 0),
       reviews: Number(p.reviews || p.review_count || 0),
       category: p.category || cats[0] || '', categories: cats,
