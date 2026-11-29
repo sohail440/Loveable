@@ -244,7 +244,7 @@ function iki_mall_import_products() {
                 $sideloaded = media_sideload_image(esc_url_raw($image), $product_id, null, "id");
                 if (!is_wp_error($sideloaded)) { $image_id = (int) $sideloaded; }
             } elseif (is_string($image)) {
-                $relative = ltrim(str_replace(array("../", "..\\\\"), "", $image), "/");
+                $relative = ltrim(str_replace("../", "", str_replace(chr(92), "/", $image)), "/");
                 $file = wp_normalize_path(get_template_directory() . "/" . $relative);
                 $theme_dir = trailingslashit(wp_normalize_path(get_template_directory()));
                 if (strpos($file, $theme_dir) === 0 && file_exists($file)) {
