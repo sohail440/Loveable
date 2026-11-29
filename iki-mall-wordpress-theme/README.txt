@@ -16,6 +16,8 @@ INSTALLATION
 6. Create the Home, Shop, Cart, Checkout, About, Contact and FAQ pages as needed. Assign the Cart Page and Checkout Page templates to the matching WooCommerce pages, or use WooCommerce's default page content.
 7. To build a page with Elementor, edit that page with Elementor and save. Elementor-built pages automatically render through the theme's Elementor content template.
 8. Set the homepage in Settings > Reading. In WooCommerce > Settings > Advanced, assign the Cart and Checkout pages.
+9. In Appearance > Customize > Site Identity, set the IKI Mall logo and site title; create and assign Primary and Footer menus under Appearance > Menus.
+10. In WooCommerce > Settings > General, confirm the store address and PKR currency. Set the WordPress Administration Email under Settings > General for contact-form enquiries.
 
 ELEMENTOR
 - Elementor content is rendered from the WordPress page content, not embedded in a single HTML widget.
@@ -38,7 +40,7 @@ ELEMENTOR
 - Existing IKI templates remain available as legacy fallbacks. They are not automatically converted into Elementor sections; rebuild a legacy page in Elementor to make its content editable.
 
 WOOCOMMERCE
-WooCommerce native rendering is enabled. Run the IKI catalogue importer from WooCommerce > Import IKI Mall Catalogue to create real WooCommerce products; the importer can be safely re-run to update products by slug. Product catalog, single product, cart and checkout content use WooCommerce when the corresponding WooCommerce pages are assigned in WooCommerce settings. Configure shipping and at least one payment method (for example Cash on Delivery) in WooCommerce before taking orders.
+WooCommerce native rendering is enabled. Run the IKI catalogue importer from WooCommerce > Import IKI Mall Catalogue to create real WooCommerce products; the importer can be safely re-run to update products by slug. Product catalog, single product, cart and checkout content use WooCommerce when the corresponding WooCommerce pages are assigned in WooCommerce settings. Configure shipping and at least one payment method (for example Cash on Delivery) in WooCommerce before taking orders. The contact form sends enquiries to the WordPress Administration Email using wp_mail; configure SMTP if the hosting server does not deliver mail.
 
 ASSETS AND DATA
 The images and banners are intentionally referenced by the existing IKI scripts and data. Upload the original assets later without renaming their files or changing the directory structure. Missing assets do not prevent installing the theme, but image-dependent legacy sections will not display correctly until assets are uploaded.
