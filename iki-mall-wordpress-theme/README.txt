@@ -22,15 +22,15 @@ ELEMENTOR
 - Import the starter homepage from templates/iki-mall-homepage-elementor.json using Elementor > Templates > Saved Templates > Import Templates. Insert the imported IKI Mall Homepage template into the Home page, then set that page as the static homepage in Settings > Reading.
 - The imported homepage contains 11 separate editable IKI widgets; each section is independently movable and editable. Set its images and links in Elementor after importing.
 - The IKI Mall category in Elementor includes:
-  * IKI Hero Banner: editable background/product images, heading, copy, overlay, text colour and CTA.
+  * IKI Hero Slider: repeatable slides with background/product images, callouts, heading, labels and links; supports vertical drag and slide dots.
   * IKI Announcement Marquee: repeatable announcement text items.
-  * IKI Category Cards: repeatable category cards with image, caption and link.
+  * IKI Category Carousel: repeatable category cards with image, caption, product-count label and link.
   * IKI Editorial Section: editable eyebrow, heading, rich text, image and button.
-  * IKI Promotion Banner: editable offer copy, image and CTA.
+  * IKI Promotion Panels: editable three-panel offer with left/right product images, background, copy and CTA.
   * IKI WooCommerce Products: live WooCommerce product query with editable count, columns, order and optional category slug.
-  * IKI Store Statistics: repeatable number/label counters.
-  * IKI Testimonials: repeatable customer quotes and attribution.
-  * IKI Latest Blog Posts: live WordPress posts grid.
+  * IKI Store Statistics: repeatable number/label counters.\n  * IKI Why Choose Us: editable intro sentence and four-column store counters.
+  * IKI Testimonials Carousel: repeatable customer quotes, ratings, customer photos and product images.
+  * IKI Latest Blog Posts: live WordPress posts grid.\n  * IKI Instagram Gallery: repeatable images in a continuous strip with a center CTA card.
   * IKI Membership CTA: editable background image, copy and CTA.
 - Elementor Theme Builder core locations are registered for header/footer templates.
 - Existing IKI templates remain available as legacy fallbacks. They are not automatically converted into Elementor sections; rebuild a legacy page in Elementor to make its content editable.
