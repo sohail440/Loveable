@@ -8,6 +8,7 @@ function iki_mall_setup() {
     load_theme_textdomain("iki-mall", get_template_directory() . "/languages");
     add_theme_support("title-tag");
     add_theme_support("post-thumbnails");
+    add_theme_support("custom-logo", array("height" => 80, "width" => 240, "flex-height" => true, "flex-width" => true));
     add_theme_support("html5", array("search-form", "comment-form", "comment-list", "gallery", "caption", "style", "script"));
     add_theme_support("align-wide");
     add_theme_support("responsive-embeds");
@@ -22,6 +23,20 @@ function iki_mall_setup() {
     ));
 }
 add_action("after_setup_theme", "iki_mall_setup");
+
+/** Fallback navigation when no primary menu has been assigned yet. */
+function iki_mall_primary_menu_fallback() {
+    $items = array(
+        "Home" => home_url("/"),
+        "Shop" => function_exists("wc_get_page_permalink") ? wc_get_page_permalink("shop") : home_url("/shop/"),
+        "About" => home_url("/about/"),
+        "Contact" => home_url("/contact/"),
+    );
+    foreach ($items as $label => $url) {
+        echo '<a href="' . esc_url($url) . '">' . esc_html($label) . '</a>';
+    }
+}
+
 
 function iki_mall_scripts() {
     wp_enqueue_style(
