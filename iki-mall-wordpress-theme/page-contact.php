@@ -77,17 +77,16 @@ get_header();
       message: document.getElementById('f-message').value.trim()
     };
     var note = document.getElementById('form-note');
-    fetch('api/message.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    var body = new URLSearchParams();
+    body.set('action', 'iki_mall_contact');
+    body.set('nonce', (window.ikiMallTheme && ikiMallTheme.contactNonce) || '');
+    Object.keys(payload).forEach(function (key) { body.set(key, payload[key]); });
+    fetch((window.ikiMallTheme && ikiMallTheme.ajaxUrl) || '/wp-admin/admin-ajax.php', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: body.toString(), credentials: 'same-origin'
+    })
+      .then(function (r) { return r.json().then(function (data) { if (!r.ok || !data.success) throw new Error(data.data && data.data.message ? data.data.message : 'Unable to send message.'); return data; }); })
       .then(function () { note.textContent = 'Message sent — thank you! We will reply soon.'; e.target.reset(); IKI.toast('Message sent'); })
-      .catch(function () {
-        /* static preview fallback: open WhatsApp with the message */
-        IKI.settings().then(function (s) {
-          var txt = 'Name: ' + payload.name + '\n' + payload.message;
-          window.open('https://wa.me/' + (s.whatsapp || '') + '?text=' + encodeURIComponent(txt), '_blank');
-          note.textContent = 'Opening WhatsApp so your message reaches us directly.';
-        });
-      });
+      .catch(function (err) { note.textContent = err.message || 'Message could not be sent. Please try again.'; });
   });
 })();
 </script>
