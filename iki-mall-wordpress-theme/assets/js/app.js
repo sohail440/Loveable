@@ -84,7 +84,8 @@
       var s = r[0] || {}, a = r[1] || {};
       var slides = Array.isArray(s.hero) ? s.hero : (Array.isArray(s.slides) ? s.slides : []);
       slides = slides.map(function (slide) {
-        return Object.assign({}, slide, { bg: assetURL(slide.bg || slide.background || ''), fg: assetURL(slide.fg || slide.image || slide.product_image || '') });
+        var bgRef = slide.bg || slide.background || '', fgRef = slide.fg || slide.image || slide.product_image || '';
+        return Object.assign({}, slide, { bg: a[bgRef] || assetURL(bgRef), fg: a[fgRef] || assetURL(fgRef) });
       });
       return Object.assign({}, s, { hero: slides, assets: a });
     });
