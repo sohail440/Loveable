@@ -201,25 +201,38 @@ class IKI_Mall_Elementor_Stats_Widget extends IKI_Mall_Elementor_Base {
 
 class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
     public function get_name() { return 'iki-mall-testimonials'; }
-    public function get_title() { return __('IKI Testimonials', 'iki-mall'); }
+    public function get_title() { return __('IKI Testimonials Carousel', 'iki-mall'); }
     public function get_icon() { return 'eicon-testimonial'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Testimonials', 'iki-mall')));
         $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Real reviews, real people'));
+        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Every review below was left by a verified IKI Mall customer.'));
         $rep = new \Elementor\Repeater();
         $rep->add_control('quote', array('label' => __('Review', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA));
         $rep->add_control('name', array('label' => __('Customer name', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
         $rep->add_control('meta', array('label' => __('Small detail', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Verified customer'));
-        $this->add_control('items', array('label' => __('Reviews', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('quote' => 'Great quality and quick delivery.', 'name' => 'Customer')), 'title_field' => '{{{ name }}}'));
+        $rep->add_control('rating', array('label' => __('Rating', 'iki-mall'), 'type' => \Elementor\Controls_Manager::SELECT, 'default' => '5', 'options' => array('1'=>'1 star','2'=>'2 stars','3'=>'3 stars','4'=>'4 stars','5'=>'5 stars')));
+        $rep->add_control('photo', array('label' => __('Customer photo (optional)', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $rep->add_control('product_image', array('label' => __('Product image (optional)', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $this->add_control('items', array('label' => __('Reviews', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('quote' => 'Great quality and quick delivery.', 'name' => 'Customer', 'meta' => 'Verified customer', 'rating' => '5')), 'title_field' => '{{{ name }}}'));
         $this->end_controls_section();
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        echo '<section class="dark iki-el-testimonials"><div class="wrap">';
-        $this->section_heading('TRUSTED BY CUSTOMERS', $s['heading'] ?? '');
-        echo '<div class="iki-el-testimonial-grid">';
-        foreach (($s['items'] ?? array()) as $item) { echo '<article class="iki-el-quote"><span aria-hidden="true">“</span><blockquote>' . esc_html($item['quote'] ?? '') . '</blockquote><b>' . esc_html($item['name'] ?? '') . '</b><small>' . esc_html($item['meta'] ?? '') . '</small></article>'; }
-        echo '</div></div></section>';
+        $id = esc_attr($this->get_id());
+        echo '<section class="dark dark-rot iki-el-testimonials"><div class="wrap"><div class="sec-head reveal">';
+        echo '<span class="eyebrow" style="color:#999">' . esc_html__('TRUSTED BY CUSTOMERS', 'iki-mall') . '</span>';
+        echo '<h2>' . esc_html($s['heading'] ?? 'Real reviews, real people') . '</h2>';
+        if (!empty($s['description'])) { echo '<p>' . esc_html($s['description']) . '</p>'; }
+        echo '</div><div class="tst-viewport reveal"><div class="tst-track">';
+        foreach (($s['items'] ?? array()) as $item) {
+            $name = $item['name'] ?? 'Customer';
+            $photo = !empty($item['photo']['url']) ? '<img loading="lazy" src="' . esc_url($item['photo']['url']) . '" alt="' . esc_attr($name) . '">' : '<span>' . esc_html(implode('', array_map(function($part) { return strtoupper(substr($part, 0, 1)); }, preg_split('/\s+/', trim($name))))) . '</span>';
+            $product = !empty($item['product_image']['url']) ? '<img loading="lazy" src="' . esc_url($item['product_image']['url']) . '" alt="">' : '';
+            $rating = max(1, min(5, absint($item['rating'] ?? 5)));
+            echo '<article class="tst"><div class="photo">' . $photo . '</div><div><div class="qmark">&ldquo;</div><blockquote>' . esc_html($item['quote'] ?? '') . '</blockquote><div class="who"><b>' . esc_html($name) . '</b>' . esc_html($item['meta'] ?? 'Verified customer') . ' · <span class="stars">' . esc_html(str_repeat('★', $rating)) . '</span></div></div><div class="prod">' . $product . '</div></article>';
+        }
+        echo '</div></div><div class="tst-nav"><button class="round-arrow light" type="button" data-iki-tst-prev="' . $id . '" aria-label="' . esc_attr__('Previous review', 'iki-mall') . '">←</button><button class="round-arrow light" type="button" data-iki-tst-next="' . $id . '" aria-label="' . esc_attr__('Next review', 'iki-mall') . '">→</button></div></div></section>';
     }
 }
 
