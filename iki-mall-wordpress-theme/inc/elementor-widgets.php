@@ -2,41 +2,40 @@
 if (!defined("ABSPATH")) { exit; }
 
 class IKI_Mall_Elementor_Section_Widget extends \Elementor\Widget_Base {
-    public function get_name() { return "iki-mall-section"; }
-    public function get_title() { return __("IKI Editorial Section", "iki-mall"); }
-    public function get_icon() { return "eicon-banner"; }
-    public function get_categories() { return array("iki-mall"); }
-    public function get_keywords() { return array("iki", "editorial", "banner", "content"); }
+    public function get_name() { return 'iki-mall-section'; }
+    public function get_title() { return __('IKI Editorial Section', 'iki-mall'); }
+    public function get_icon() { return 'eicon-banner'; }
+    public function get_categories() { return array('iki-mall'); }
+    public function get_keywords() { return array('iki', 'editorial', 'banner', 'content'); }
 
     protected function register_controls() {
-        $this->start_controls_section("content_section", array("label" => __("Content", "iki-mall")));
-        $this->add_control("eyebrow", array("label" => __("Eyebrow", "iki-mall"), "type" => \Elementor\Controls_Manager::TEXT, "default" => "IKI MALL"));
-        $this->add_control("heading", array("label" => __("Heading", "iki-mall"), "type" => \Elementor\Controls_Manager::TEXT, "default" => __("Quality for everyday life", "iki-mall")));
-        $this->add_control("body", array("label" => __("Description", "iki-mall"), "type" => \Elementor\Controls_Manager::WYSIWYG, "default" => __("Write your section content here.", "iki-mall")));
-        $this->add_control("image", array("label" => __("Image", "iki-mall"), "type" => \Elementor\Controls_Manager::MEDIA, "default" => array("url" => "")));
-        $this->add_control("button_text", array("label" => __("Button text", "iki-mall"), "type" => \Elementor\Controls_Manager::TEXT, "default" => __("Explore", "iki-mall")));
-        $this->add_control("button_link", array("label" => __("Button link", "iki-mall"), "type" => \Elementor\Controls_Manager::URL, "placeholder" => "https://"));
-        $this->end_controls_section();
-
-        $this->start_controls_section("style_section", array("label" => __("Style", "iki-mall"), "tab" => \Elementor\Controls_Manager::TAB_STYLE));
-        $this->add_control("section_background", array("label" => __("Background", "iki-mall"), "type" => \Elementor\Controls_Manager::COLOR, "selectors" => array("{{WRAPPER}} .iki-elementor-section" => "background-color: {{VALUE}};")));
-        $this->add_control("heading_color", array("label" => __("Heading color", "iki-mall"), "type" => \Elementor\Controls_Manager::COLOR, "selectors" => array("{{WRAPPER}} .iki-elementor-section h2" => "color: {{VALUE}};")));
+        $this->start_controls_section('content_section', array('label' => __('Content', 'iki-mall')));
+        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'HIGH QUALITY'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __('Quality you can feel, every day', 'iki-mall')));
+        $this->add_control('body', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::WYSIWYG, 'default' => __('Every product at IKI Mall is selected with care.', 'iki-mall')));
+        $this->add_control('image', array('label' => __('Main image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $this->add_control('image_secondary', array('label' => __('Secondary image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __('Explore', 'iki-mall')));
+        $this->add_control('button_link', array('label' => __('Button link', 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL, 'placeholder' => 'https://'));
         $this->end_controls_section();
     }
 
     protected function render() {
         $s = $this->get_settings_for_display();
-        $link = !empty($s["button_link"]["url"]) ? $s["button_link"]["url"] : "";
-        $target = !empty($s["button_link"]["is_external"]) ? ' target="_blank" rel="noopener"' : "";
-        echo '<section class="iki-elementor-section" style="padding:clamp(48px,7vw,100px) 24px"><div class="iki-elementor-inner" style="max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px;align-items:center">';
-        echo '<div class="iki-elementor-copy">';
-        if (!empty($s["eyebrow"])) { echo '<span class="eyebrow">' . esc_html($s["eyebrow"]) . '</span>'; }
-        if (!empty($s["heading"])) { echo '<h2>' . esc_html($s["heading"]) . '</h2>'; }
-        if (!empty($s["body"])) { echo '<div class="iki-elementor-body">' . wp_kses_post($s["body"]) . '</div>'; }
-        if (!empty($s["button_text"]) && $link) { echo '<a class="btn" href="' . esc_url($link) . '"' . $target . '><span class="flip"><b class="f1">' . esc_html($s["button_text"]) . '</b><b class="f2">' . esc_html($s["button_text"]) . '</b></span></a>'; }
-        echo '</div>';
-        if (!empty($s["image"]["url"])) { echo '<figure class="iki-elementor-image" style="margin:0"><img src="' . esc_url($s["image"]["url"]) . '" alt="' . esc_attr($s["heading"]) . '" style="width:100%;height:auto;display:block;object-fit:cover"></figure>'; }
-        echo '</div></section>';
+        $link = !empty($s['button_link']['url']) ? esc_url($s['button_link']['url']) : '';
+        $target = !empty($s['button_link']['is_external']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        echo '<section class="iki-elementor-editorial" style="padding-top:0"><div class="wrap">';
+        echo '<div class="sec-head reveal">';
+        if (!empty($s['eyebrow'])) { echo '<span class="eyebrow">' . esc_html($s['eyebrow']) . '</span>'; }
+        if (!empty($s['heading'])) { echo '<h2>' . esc_html($s['heading']) . '</h2>'; }
+        if (!empty($s['body'])) { echo '<div class="iki-elementor-body">' . wp_kses_post($s['body']) . '</div>'; }
+        if (!empty($s['button_text']) && $link) {
+            echo '<p><a class="btn" href="' . $link . '"' . $target . '><span class="flip"><b class="f1">' . esc_html($s['button_text']) . '</b><b class="f2">' . esc_html($s['button_text']) . '</b></span></a></p>';
+        }
+        echo '</div><div class="split reveal">';
+        if (!empty($s['image']['url'])) { echo '<figure><img src="' . esc_url($s['image']['url']) . '" alt="' . esc_attr($s['heading'] ?? '') . '"></figure>'; }
+        if (!empty($s['image_secondary']['url'])) { echo '<figure><img src="' . esc_url($s['image_secondary']['url']) . '" alt="' . esc_attr($s['heading'] ?? '') . '"></figure>'; }
+        echo '</div></div></section>';
     }
 }
 
