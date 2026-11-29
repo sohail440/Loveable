@@ -81,6 +81,7 @@ function iki_mall_register_elementor_widgets($widgets_manager) {
                 "IKI_Mall_Elementor_Stats_Widget",
                 "IKI_Mall_Elementor_Testimonials_Widget",
                 "IKI_Mall_Elementor_Membership_Widget",
+                "IKI_Mall_Elementor_Blog_Widget",
             );
             foreach ($home_widgets as $home_widget) {
                 if (class_exists($home_widget)) {
