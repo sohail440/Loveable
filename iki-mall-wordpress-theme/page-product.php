@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<header id="site-header"></header>
+
 
 <section style="padding-top:140px">
   <div class="wrap">
@@ -56,8 +56,8 @@ get_header();
   </div>
 </section>
 
-<footer class="site" id="site-footer"></footer>
-<script src="assets/js/app.js"></script>
+
+
 <script>
 (function () {
   var slug = new URLSearchParams(location.search).get('slug');
