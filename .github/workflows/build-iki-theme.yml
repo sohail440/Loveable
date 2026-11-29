@@ -17,15 +17,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate theme entry files
+      - name: Set up PHP for syntax checks
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Validate theme and PHP syntax
         run: |
           test -f iki-mall-wordpress-theme/style.css
           test -f iki-mall-wordpress-theme/functions.php
           test -f iki-mall-wordpress-theme/index.php
+          find iki-mall-wordpress-theme -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Package theme folder
         run: |
           cd iki-mall-wordpress-theme
           zip -r ../iki-mall-wordpress-theme.zip . -x "*/.git/*" "*.DS_Store"
+      - name: Save ZIP as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iki-mall-wordpress-theme
+          path: iki-mall-wordpress-theme.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Publish downloadable theme ZIP
         uses: softprops/action-gh-release@v2
         with:
