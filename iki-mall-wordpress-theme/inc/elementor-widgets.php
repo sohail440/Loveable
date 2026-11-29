@@ -85,7 +85,7 @@ class IKI_Mall_Elementor_Products_Widget extends \Elementor\Widget_Base {
         if ($products) {
             echo '<div class="grid" style="--iki-product-columns:' . esc_attr($columns) . ';">';
             foreach ($products as $product) {
-                if (!$product instanceof \WC_Product) { continue; }
+                if (!($product instanceof \WC_Product)) { continue; }
                 $url = get_permalink($product->get_id());
                 $image = $product->get_image("woocommerce_thumbnail", array("loading" => "lazy"));
                 echo '<article class="pcard"><a href="' . esc_url($url) . '"><div class="pi">' . $image . '</div><div class="pb">';
