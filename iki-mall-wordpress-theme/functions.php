@@ -2,15 +2,20 @@
 /**
  * IKI Mall Theme Functions and definitions
  */
-
-if (!defined("ABSPATH")) {
-    exit; // Exit if accessed directly
-}
+if (!defined("ABSPATH")) { exit; }
 
 function iki_mall_setup() {
+    load_theme_textdomain("iki-mall", get_template_directory() . "/languages");
     add_theme_support("title-tag");
     add_theme_support("post-thumbnails");
-    add_theme_support("html5", array("search-form", "comment-form", "comment-list", "gallery", "caption"));
+    add_theme_support("html5", array("search-form", "comment-form", "comment-list", "gallery", "caption", "style", "script"));
+    add_theme_support("align-wide");
+    add_theme_support("responsive-embeds");
+    add_theme_support("elementor");
+    add_theme_support("woocommerce");
+    add_theme_support("wc-product-gallery-zoom");
+    add_theme_support("wc-product-gallery-lightbox");
+    add_theme_support("wc-product-gallery-slider");
     register_nav_menus(array(
         "primary" => __("Primary Menu", "iki-mall"),
         "footer"  => __("Footer Menu", "iki-mall"),
@@ -19,48 +24,60 @@ function iki_mall_setup() {
 add_action("after_setup_theme", "iki_mall_setup");
 
 function iki_mall_scripts() {
-    // Google Fonts
     wp_enqueue_style(
         "iki-fonts",
         "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fragment+Mono&display=swap",
-        array(),
-        null
+        array(), null
     );
-
-    // Main stylesheet
-    wp_enqueue_style("iki-style", get_stylesheet_uri(), array(), "1.0.0");
-
-    // Main JavaScript
-    wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), "1.0.0", true);
+    wp_enqueue_style("iki-style", get_stylesheet_uri(), array(), wp_get_theme()->get("Version"));
+    $app = get_template_directory() . "/assets/js/app.js";
+    if (file_exists($app) && !is_admin()) {
+        wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), filemtime($app), true);
+    }
 }
 add_action("wp_enqueue_scripts", "iki_mall_scripts");
 
-// Elementor compatibility: let Elementor render its native page content on
-// pages built with the editor, while retaining the original IKI templates
-// as the fallback for pages that have not been rebuilt yet.
-function iki_mall_elementor_support() {
-    add_theme_support("elementor");
-    add_theme_support("align-wide");
-    add_theme_support("responsive-embeds");
-}
-add_action("after_setup_theme", "iki_mall_elementor_support", 20);
-
-function iki_mall_use_elementor_canvas($template) {
-    if (!is_page() && !is_front_page()) {
-        return $template;
-    }
-
-    if (!did_action("elementor/loaded")) {
-        return $template;
-    }
-
+/**
+ * Elementor pages use the regular theme header/footer and Elementor's content.
+ * Original IKI page templates remain the fallback until a page is edited with Elementor.
+ */
+function iki_mall_use_elementor_template($template) {
+    if (!did_action("elementor/loaded") || is_admin()) { return $template; }
     $post_id = get_queried_object_id();
-    if (!$post_id || get_post_meta($post_id, "_elementor_edit_mode", true) !== "builder") {
-        return $template;
-    }
-
+    if (!$post_id || get_post_meta($post_id, "_elementor_edit_mode", true) !== "builder") { return $template; }
+    if (!is_singular()) { return $template; }
     $elementor_template = get_template_directory() . "/elementor-canvas.php";
     return file_exists($elementor_template) ? $elementor_template : $template;
 }
-add_filter("template_include", "iki_mall_use_elementor_canvas", 99);
+add_filter("template_include", "iki_mall_use_elementor_template", 99);
 
+/** Register header/footer locations for Elementor Theme Builder. */
+function iki_mall_register_elementor_locations($manager) {
+    if (method_exists($manager, "register_all_core_location")) {
+        $manager->register_all_core_location();
+    }
+}
+add_action("elementor/theme/register_locations", "iki_mall_register_elementor_locations");
+
+/** Load IKI-specific Elementor widgets after Elementor is available. */
+function iki_mall_register_elementor_widgets($widgets_manager) {
+    $widget_file = get_template_directory() . "/inc/elementor-widgets.php";
+    if (file_exists($widget_file)) {
+        require_once $widget_file;
+        if (class_exists("IKI_Mall_Elementor_Section_Widget")) {
+            $widgets_manager->register(new IKI_Mall_Elementor_Section_Widget());
+        }
+        if (class_exists("IKI_Mall_Elementor_Products_Widget")) {
+            $widgets_manager->register(new IKI_Mall_Elementor_Products_Widget());
+        }
+    }
+}
+add_action("elementor/widgets/register", "iki_mall_register_elementor_widgets");
+
+function iki_mall_elementor_category($elements_manager) {
+    $elements_manager->add_category("iki-mall", array(
+        "title" => __("IKI Mall", "iki-mall"),
+        "icon" => "fa fa-shopping-bag",
+    ));
+}
+add_action("elementor/elements/categories_registered", "iki_mall_elementor_category");
