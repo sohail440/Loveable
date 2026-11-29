@@ -125,6 +125,23 @@
   }
 
 
+
+  function initTestimonialCarousels() {
+    Array.prototype.forEach.call(document.querySelectorAll('.iki-el-testimonials:not([data-iki-tst-ready])'), function (section) {
+      var track = section.querySelector('.tst-track'), prev = section.querySelector('[data-iki-tst-prev]'), next = section.querySelector('[data-iki-tst-next]');
+      if (!track || !track.children.length) return;
+      section.setAttribute('data-iki-tst-ready', '1');
+      var index = 0, count = track.children.length;
+      function go(direction) {
+        index = (index + direction + count) % count;
+        track.style.transform = 'translate3d(-' + (index * 100) + '%,0,0)';
+      }
+      if (prev) prev.addEventListener('click', function () { go(-1); });
+      if (next) next.addEventListener('click', function () { go(1); });
+      if (count > 1) window.setInterval(function () { if (!document.hidden) go(1); }, 7000);
+    });
+  }
+
   function initCategoryCarousels() {
     Array.prototype.forEach.call(document.querySelectorAll('.iki-el-category-carousel:not([data-iki-carousel-ready])'), function (section) {
       var track = section.querySelector('.cat-track'), prev = section.querySelector('[data-iki-cat-prev]'), next = section.querySelector('[data-iki-cat-next]');
@@ -220,8 +237,8 @@
     esc: esc, fmt: money, stars: stars, initials: initials, flipBtn: flipBtn, toast: toast,
     initReveals: initReveals, cardHTML: cardHTML, simpleCardHTML: cardHTML,
     products: products, assets: assets, settings: settings, site: site, posts: posts,
-    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels
+    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels, initTestimonialCarousels: initTestimonialCarousels
   };
-  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); });
+  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initTestimonialCarousels(); });
   if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); });
 })(window, document);
