@@ -1,0 +1,38 @@
+name: Build IKI Mall WordPress Theme
+on:
+  push:
+    branches:
+      - elementor-conversion-work
+    paths:
+      - "iki-mall-wordpress-theme/**"
+      - ".github/workflows/build-iki-theme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate theme entry files
+        run: |
+          test -f iki-mall-wordpress-theme/style.css
+          test -f iki-mall-wordpress-theme/functions.php
+          test -f iki-mall-wordpress-theme/index.php
+      - name: Package theme folder
+        run: |
+          cd iki-mall-wordpress-theme
+          zip -r ../iki-mall-wordpress-theme.zip . -x "*/.git/*" "*.DS_Store"
+      - name: Publish downloadable theme ZIP
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: iki-mall-theme-latest
+          name: IKI Mall WordPress Theme
+          target_commitish: elementor-conversion-work
+          files: iki-mall-wordpress-theme.zip
+          overwrite_files: true
+          make_latest: true
+          generate_release_notes: false
