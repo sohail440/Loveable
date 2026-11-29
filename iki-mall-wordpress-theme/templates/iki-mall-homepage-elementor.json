@@ -55,7 +55,8 @@
                 "button_text": "Shop Now",
                 "button_link": {
                   "url": "/shop/"
-                }
+                },
+                "_id": "b100sl01"
               },
               {
                 "name": "Hero slide 2",
@@ -64,7 +65,8 @@
                 "button_text": "Shop Now",
                 "button_link": {
                   "url": "/shop/"
-                }
+                },
+                "_id": "b100sl02"
               },
               {
                 "name": "Hero slide 3",
@@ -73,7 +75,8 @@
                 "button_text": "Shop Now",
                 "button_link": {
                   "url": "/shop/"
-                }
+                },
+                "_id": "b100sl03"
               },
               {
                 "name": "Hero slide 4",
@@ -82,7 +85,8 @@
                 "button_text": "Shop Now",
                 "button_link": {
                   "url": "/shop/"
-                }
+                },
+                "_id": "b100sl04"
               }
             ]
           },
@@ -131,16 +135,20 @@
           "settings": {
             "items": [
               {
-                "text": "Free Shipping on Orders Over Rs 5,000"
+                "text": "Free Shipping on Orders Over Rs 5,000",
+                "_id": "b100it01"
               },
               {
-                "text": "Cash on Delivery Nationwide"
+                "text": "Cash on Delivery Nationwide",
+                "_id": "b100it02"
               },
               {
-                "text": "New Arrivals Just Dropped"
+                "text": "New Arrivals Just Dropped",
+                "_id": "b100it03"
               },
               {
-                "text": "Easy 7-Day Returns"
+                "text": "Easy 7-Day Returns",
+                "_id": "b100it04"
               }
             ]
           },
@@ -195,7 +203,8 @@
                 "link": {
                   "url": "/shop/?product_cat=iki-beauty"
                 },
-                "count": "Explore collection"
+                "count": "Explore collection",
+                "_id": "b100it01"
               },
               {
                 "name": "IKI Tech",
@@ -203,7 +212,8 @@
                 "link": {
                   "url": "/shop/?product_cat=iki-tech"
                 },
-                "count": "Explore collection"
+                "count": "Explore collection",
+                "_id": "b100it02"
               },
               {
                 "name": "IKI Fresh",
@@ -211,7 +221,8 @@
                 "link": {
                   "url": "/shop/?product_cat=iki-fresh"
                 },
-                "count": "Explore collection"
+                "count": "Explore collection",
+                "_id": "b100it03"
               },
               {
                 "name": "IKI Care",
@@ -219,7 +230,8 @@
                 "link": {
                   "url": "/shop/?product_cat=iki-care"
                 },
-                "count": "Explore collection"
+                "count": "Explore collection",
+                "_id": "b100it04"
               },
               {
                 "name": "IKI Health",
@@ -227,7 +239,8 @@
                 "link": {
                   "url": "/shop/?product_cat=iki-health"
                 },
-                "count": "Explore collection"
+                "count": "Explore collection",
+                "_id": "b100it05"
               },
               {
                 "name": "IKI Customized",
@@ -235,7 +248,8 @@
                 "link": {
                   "url": "/shop/?product_cat=iki-customized"
                 },
-                "count": "Explore collection"
+                "count": "Explore collection",
+                "_id": "b100it06"
               }
             ]
           },
@@ -442,22 +456,26 @@
               {
                 "number": "7",
                 "suffix": " days",
-                "label": "Easy returns"
+                "label": "Easy returns",
+                "_id": "b100it01"
               },
               {
                 "number": "Rs 5,000+",
                 "suffix": "",
-                "label": "Free shipping threshold"
+                "label": "Free shipping threshold",
+                "_id": "b100it02"
               },
               {
                 "number": "COD",
                 "suffix": "",
-                "label": "Cash on delivery"
+                "label": "Cash on delivery",
+                "_id": "b100it03"
               },
               {
                 "number": "Nationwide",
                 "suffix": "",
-                "label": "Delivery coverage"
+                "label": "Delivery coverage",
+                "_id": "b100it04"
               }
             ]
           },
