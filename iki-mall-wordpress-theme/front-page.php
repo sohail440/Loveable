@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<header id="site-header"></header>
+
 
 <!-- ============ HERO: layered vertical drag ============ -->
 <section class="hero" id="hero" aria-label="Featured products">
@@ -144,8 +144,8 @@ get_header();
   </div></div>
 </section>
 
-<footer class="site" id="site-footer"></footer>
-<script src="assets/js/app.js"></script>
+
+
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
