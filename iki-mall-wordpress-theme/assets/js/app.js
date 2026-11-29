@@ -214,7 +214,7 @@
   }
 
   function initReveals() {
-    var items = document.querySelectorAll('.reveal:not(.in)');
+    var items = document.querySelectorAll('.reveal:not(.in), .offer:not(.in), .dark-rot:not(.in)');
     if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(items, function (el) { el.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); } });
