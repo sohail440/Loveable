@@ -48,7 +48,7 @@ function iki_mall_scripts() {
     $app = get_template_directory() . "/assets/js/app.js";
     if (file_exists($app) && !is_admin()) {
         wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), filemtime($app), false);
-        wp_localize_script("iki-app", "ikiMallTheme", array("themeUrl" => get_template_directory_uri()));
+        wp_localize_script("iki-app", "ikiMallTheme", array("themeUrl" => get_template_directory_uri(), "ajaxUrl" => admin_url("admin-ajax.php"), "contactNonce" => wp_create_nonce("iki_mall_contact")));
     }
 }
 add_action("wp_enqueue_scripts", "iki_mall_scripts");
@@ -118,3 +118,25 @@ function iki_mall_elementor_category($elements_manager) {
     ));
 }
 add_action("elementor/elements/categories_registered", "iki_mall_elementor_category");
+
+/** Secure WordPress AJAX endpoint for the public contact form. */
+function iki_mall_handle_contact_form() {
+    check_ajax_referer("iki_mall_contact", "nonce");
+    $name = isset($_POST["name"]) ? sanitize_text_field(wp_unslash($_POST["name"])) : "";
+    $email = isset($_POST["email"]) ? sanitize_email(wp_unslash($_POST["email"])) : "";
+    $subject = isset($_POST["subject"]) ? sanitize_text_field(wp_unslash($_POST["subject"])) : "";
+    $message = isset($_POST["message"]) ? sanitize_textarea_field(wp_unslash($_POST["message"])) : "";
+    if (strlen($name) < 2 || strlen($message) < 5 || ($email && !is_email($email))) {
+        wp_send_json_error(array("message" => __("Please enter a valid name, email and message.", "iki-mall")), 422);
+    }
+    $to = get_option("admin_email");
+    $mail_subject = $subject ? $subject : sprintf(__("Website enquiry from %s", "iki-mall"), $name);
+    $body = "Name: " . $name . "\\nEmail: " . ($email ?: "Not provided") . "\\n\\n" . $message;
+    $headers = $email ? array("Reply-To: " . $name . " <" . $email . ">") : array();
+    if (!$to || !wp_mail($to, $mail_subject, $body, $headers)) {
+        wp_send_json_error(array("message" => __("The message could not be sent. Please try again later.", "iki-mall")), 500);
+    }
+    wp_send_json_success(array("message" => __("Message sent successfully.", "iki-mall")));
+}
+add_action("wp_ajax_iki_mall_contact", "iki_mall_handle_contact_form");
+add_action("wp_ajax_nopriv_iki_mall_contact", "iki_mall_handle_contact_form");
