@@ -94,7 +94,7 @@ class IKI_Mall_Elementor_Marquee_Widget extends IKI_Mall_Elementor_Base {
         $this->start_controls_section('content', array('label' => __('Items', 'iki-mall')));
         $rep = new \Elementor\Repeater();
         $rep->add_control('text', array('label' => __('Announcement', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Free shipping on orders over Rs 5,000'));
-        $this->add_control('items', array('label' => __('Announcements', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('text' => 'Free Shipping on Orders Over Rs 5,000'), array('text' => 'Cash on Delivery Nationwide'), array('text' => 'Easy 7-Day Returns'), array('text' => 'New Arrivals Just Dropped')), 'title_field' => '{{{ text }}}');
+        $this->add_control('items', array('label' => __('Announcements', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('text' => 'Free Shipping on Orders Over Rs 5,000'), array('text' => 'Cash on Delivery Nationwide'), array('text' => 'Easy 7-Day Returns'), array('text' => 'New Arrivals Just Dropped')), 'title_field' => '{{{ text }}}'));
         $this->end_controls_section();
     }
     protected function render() {
