@@ -186,9 +186,9 @@ class IKI_Mall_Elementor_Stats_Widget extends IKI_Mall_Elementor_Base {
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Statistics', 'iki-mall')));
         $rep = new \Elementor\Repeater();
-        $rep->add_control('number', array('label' => __('Number', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '500+'));
-        $rep->add_control('label', array('label' => __('Label', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Happy customers'));
-        $this->add_control('items', array('label' => __('Counters', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number' => '500+', 'label' => 'Happy customers'), array('number' => '100+', 'label' => 'Products'), array('number' => '7 days', 'label' => 'Easy returns')), 'title_field' => '{{{ number }}} — {{{ label }}}'));
+        $rep->add_control('number', array('label' => __('Number', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '7 days'));
+        $rep->add_control('label', array('label' => __('Label', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Easy returns'));
+        $this->add_control('items', array('label' => __('Counters', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number' => '7 days', 'label' => 'Easy returns'), array('number' => 'Rs 5,000+', 'label' => 'Free shipping threshold'), array('number' => 'COD', 'label' => 'Cash on delivery')), 'title_field' => '{{{ number }}} — {{{ label }}}'));
         $this->end_controls_section();
     }
     protected function render() {
