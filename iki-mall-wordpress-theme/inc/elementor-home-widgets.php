@@ -332,7 +332,10 @@ class IKI_Mall_Elementor_Instagram_Widget extends IKI_Mall_Elementor_Base {
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Gallery', 'iki-mall')));
         $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Follow @ikimall'));
+        $this->add_control('card_heading', array('label' => __('Center card heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Transform your everyday'));
         $this->add_control('profile_link', array('label' => __('Instagram profile URL', 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL, 'placeholder' => 'https://instagram.com/'));
+        $this->add_control('button_text', array('label' => __('Center card button', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop Deals'));
+        $this->link_control('button_link');
         $rep = new \Elementor\Repeater();
         $rep->add_control('image', array('label' => __('Image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
         $rep->add_control('caption', array('label' => __('Alt text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'IKI Mall on Instagram'));
@@ -341,16 +344,19 @@ class IKI_Mall_Elementor_Instagram_Widget extends IKI_Mall_Elementor_Base {
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        echo '<section class="iki-el-instagram"><div class="wrap">';
-        $this->section_heading('FOLLOW US', $s['heading'] ?? 'Follow @ikimall');
-        echo '<div class="iki-el-instagram-grid">';
+        echo '<section class="insta iki-el-instagram"><div class="insta-head reveal"><span class="eyebrow">' . esc_html__('FOLLOW US', 'iki-mall') . '</span>';
+        echo '<h2 style="font-size:clamp(28px,3.4vw,44px);margin-top:10px">' . esc_html($s['heading'] ?? 'Follow @ikimall') . '</h2></div>';
+        echo '<div class="insta-viewport"><div class="insta-strip">';
+        $images = '';
         foreach (($s['items'] ?? array()) as $item) {
             if (empty($item['image']['url'])) { continue; }
             $img = '<img loading="lazy" src="' . esc_url($item['image']['url']) . '" alt="' . esc_attr($item['caption'] ?? 'IKI Mall on Instagram') . '">';
-            if (!empty($s['profile_link']['url'])) {
-                echo '<a href="' . esc_url($s['profile_link']['url']) . '" target="' . (!empty($s['profile_link']['is_external']) ? '_blank' : '_self') . '" rel="noopener noreferrer">' . $img . '</a>';
-            } else { echo $img; }
+            $url = !empty($s['profile_link']['url']) ? esc_url($s['profile_link']['url']) : '';
+            $images .= $url ? '<a href="' . $url . '" target="_blank" rel="noopener noreferrer">' . $img . '</a>' : $img;
         }
-        echo '</div></div></section>';
+        echo $images . $images . '</div></div><div class="insta-card"><h3>' . esc_html($s['card_heading'] ?? 'Transform your everyday') . '</h3>';
+        echo $this->button_html($s['button_text'] ?? 'Shop Deals', $s['button_link'] ?? array(), 'btn light');
+        echo '</div></section>';
     }
 }
+
