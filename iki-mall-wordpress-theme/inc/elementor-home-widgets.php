@@ -5,13 +5,13 @@
  */
 if (!defined('ABSPATH')) { exit; }
 
-abstract class IKI_Mall_Elementor_Base extends \\Elementor\\Widget_Base {
+abstract class IKI_Mall_Elementor_Base extends \Elementor\Widget_Base {
     public function get_categories() { return array('iki-mall'); }
     protected function image_control($id, $label) {
-        $this->add_control($id, array('label' => __($label, 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::MEDIA));
+        $this->add_control($id, array('label' => __($label, 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
     }
     protected function link_control($id, $label = 'Button link') {
-        $this->add_control($id, array('label' => __($label, 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::URL, 'placeholder' => 'https://'));
+        $this->add_control($id, array('label' => __($label, 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL, 'placeholder' => 'https://'));
     }
     protected function link_attrs($link) {
         $url = !empty($link['url']) ? esc_url($link['url']) : '';
@@ -39,17 +39,17 @@ class IKI_Mall_Elementor_Hero_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-slider-push'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Hero content', 'iki-mall')));
-        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'NEW SEASON'));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Quality for everyday life'));
-        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXTAREA));
+        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'NEW SEASON'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Quality for everyday life'));
+        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA));
         $this->image_control('background', 'Background image');
         $this->image_control('product_image', 'Foreground product image');
-        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Shop Now'));
+        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop Now'));
         $this->link_control('button_link');
         $this->end_controls_section();
-        $this->start_controls_section('style', array('label' => __('Style', 'iki-mall'), 'tab' => \\Elementor\\Controls_Manager::TAB_STYLE));
-        $this->add_control('overlay', array('label' => __('Dark overlay', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::SLIDER, 'size_units' => array('%'), 'range' => array('%' => array('min' => 0, 'max' => 80)), 'default' => array('unit' => '%', 'size' => 25)));
-        $this->add_control('text_color', array('label' => __('Text color', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::COLOR, 'default' => '#ffffff'));
+        $this->start_controls_section('style', array('label' => __('Style', 'iki-mall'), 'tab' => \Elementor\Controls_Manager::TAB_STYLE));
+        $this->add_control('overlay', array('label' => __('Dark overlay', 'iki-mall'), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array('%'), 'range' => array('%' => array('min' => 0, 'max' => 80)), 'default' => array('unit' => '%', 'size' => 25)));
+        $this->add_control('text_color', array('label' => __('Text color', 'iki-mall'), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#ffffff'));
         $this->end_controls_section();
     }
     protected function render() {
@@ -76,9 +76,9 @@ class IKI_Mall_Elementor_Marquee_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-animation-text'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Items', 'iki-mall')));
-        $rep = new \\Elementor\\Repeater();
-        $rep->add_control('text', array('label' => __('Announcement', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Free shipping on orders over Rs 5,000'));
-        $this->add_control('items', array('label' => __('Announcements', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('text' => 'Free Shipping on Orders Over Rs 5,000'), array('text' => 'Cash on Delivery Nationwide'), array('text' => 'Easy 7-Day Returns'), array('text' => 'New Arrivals Just Dropped')), 'title_field' => '{{{ text }}}');
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('text', array('label' => __('Announcement', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Free shipping on orders over Rs 5,000'));
+        $this->add_control('items', array('label' => __('Announcements', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('text' => 'Free Shipping on Orders Over Rs 5,000'), array('text' => 'Cash on Delivery Nationwide'), array('text' => 'Easy 7-Day Returns'), array('text' => 'New Arrivals Just Dropped')), 'title_field' => '{{{ text }}}');
         $this->end_controls_section();
     }
     protected function render() {
@@ -97,13 +97,13 @@ class IKI_Mall_Elementor_Category_Cards_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-gallery-grid'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Categories', 'iki-mall')));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Shop by categories'));
-        $rep = new \\Elementor\\Repeater();
-        $rep->add_control('name', array('label' => __('Category name', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'IKI Beauty'));
-        $rep->add_control('caption', array('label' => __('Small caption', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT));
-        $rep->add_control('image', array('label' => __('Image', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::MEDIA));
-        $rep->add_control('link', array('label' => __('Link', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::URL));
-        $this->add_control('items', array('label' => __('Category cards', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('name' => 'IKI Beauty'), array('name' => 'IKI Tech'), array('name' => 'IKI Fresh')), 'title_field' => '{{{ name }}}'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop by categories'));
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('name', array('label' => __('Category name', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'IKI Beauty'));
+        $rep->add_control('caption', array('label' => __('Small caption', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
+        $rep->add_control('image', array('label' => __('Image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $rep->add_control('link', array('label' => __('Link', 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL));
+        $this->add_control('items', array('label' => __('Category cards', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('name' => 'IKI Beauty'), array('name' => 'IKI Tech'), array('name' => 'IKI Fresh')), 'title_field' => '{{{ name }}}'));
         $this->end_controls_section();
     }
     protected function render() {
@@ -126,15 +126,15 @@ class IKI_Mall_Elementor_Offer_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-call-to-action'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Promotion', 'iki-mall')));
-        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'LIMITED-TIME OFFER'));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => '50% Off'));
-        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXTAREA, 'default' => 'Select Best Sellers'));
+        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'LIMITED-TIME OFFER'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '50% Off'));
+        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Select Best Sellers'));
         $this->image_control('image', 'Promotion image');
-        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Shop Deals'));
+        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop Deals'));
         $this->link_control('button_link');
         $this->end_controls_section();
-        $this->start_controls_section('style', array('label' => __('Style', 'iki-mall'), 'tab' => \\Elementor\\Controls_Manager::TAB_STYLE));
-        $this->add_control('background', array('label' => __('Background color', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::COLOR, 'default' => '#111111', 'selectors' => array('{{WRAPPER}} .iki-el-offer' => 'background-color: {{VALUE}};')));
+        $this->start_controls_section('style', array('label' => __('Style', 'iki-mall'), 'tab' => \Elementor\Controls_Manager::TAB_STYLE));
+        $this->add_control('background', array('label' => __('Background color', 'iki-mall'), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#111111', 'selectors' => array('{{WRAPPER}} .iki-el-offer' => 'background-color: {{VALUE}};')));
         $this->end_controls_section();
     }
     protected function render() {
@@ -155,10 +155,10 @@ class IKI_Mall_Elementor_Stats_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-counter'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Statistics', 'iki-mall')));
-        $rep = new \\Elementor\\Repeater();
-        $rep->add_control('number', array('label' => __('Number', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => '500+'));
-        $rep->add_control('label', array('label' => __('Label', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Happy customers'));
-        $this->add_control('items', array('label' => __('Counters', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number' => '500+', 'label' => 'Happy customers'), array('number' => '100+', 'label' => 'Products'), array('number' => '7 days', 'label' => 'Easy returns')), 'title_field' => '{{{ number }}} — {{{ label }}}'));
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('number', array('label' => __('Number', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '500+'));
+        $rep->add_control('label', array('label' => __('Label', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Happy customers'));
+        $this->add_control('items', array('label' => __('Counters', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('number' => '500+', 'label' => 'Happy customers'), array('number' => '100+', 'label' => 'Products'), array('number' => '7 days', 'label' => 'Easy returns')), 'title_field' => '{{{ number }}} — {{{ label }}}'));
         $this->end_controls_section();
     }
     protected function render() {
@@ -175,12 +175,12 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-testimonial'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Testimonials', 'iki-mall')));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Real reviews, real people'));
-        $rep = new \\Elementor\\Repeater();
-        $rep->add_control('quote', array('label' => __('Review', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXTAREA));
-        $rep->add_control('name', array('label' => __('Customer name', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT));
-        $rep->add_control('meta', array('label' => __('Small detail', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Verified customer'));
-        $this->add_control('items', array('label' => __('Reviews', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('quote' => 'Great quality and quick delivery.', 'name' => 'Customer')), 'title_field' => '{{{ name }}}'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Real reviews, real people'));
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('quote', array('label' => __('Review', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA));
+        $rep->add_control('name', array('label' => __('Customer name', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
+        $rep->add_control('meta', array('label' => __('Small detail', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Verified customer'));
+        $this->add_control('items', array('label' => __('Reviews', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('quote' => 'Great quality and quick delivery.', 'name' => 'Customer')), 'title_field' => '{{{ name }}}'));
         $this->end_controls_section();
     }
     protected function render() {
@@ -200,11 +200,11 @@ class IKI_Mall_Elementor_Membership_Widget extends IKI_Mall_Elementor_Base {
     }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Content', 'iki-mall')));
-        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'MEMBERSHIP'));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Unlock savings made just for you'));
-        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXTAREA, 'default' => 'Exclusive perks, early access to new arrivals and member-only offers — straight to your phone.'));
+        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'MEMBERSHIP'));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Unlock savings made just for you'));
+        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Exclusive perks, early access to new arrivals and member-only offers — straight to your phone.'));
         $this->image_control('background', 'Background image');
-        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Join Now'));
+        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Join Now'));
         $this->link_control('button_link');
         $this->end_controls_section();
     }
@@ -226,13 +226,13 @@ class IKI_Mall_Elementor_Blog_Widget extends IKI_Mall_Elementor_Base {
     public function get_icon() { return 'eicon-posts-grid'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Posts', 'iki-mall')));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Guides & stories'));
-        $this->add_control('count', array('label' => __('Number of posts', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::NUMBER, 'min' => 1, 'max' => 12, 'default' => 3));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Guides & stories'));
+        $this->add_control('count', array('label' => __('Number of posts', 'iki-mall'), 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 1, 'max' => 12, 'default' => 3));
         $this->end_controls_section();
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        $q = new \\WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => max(1, min(12, absint($s['count'] ?? 3))), 'ignore_sticky_posts' => true));
+        $q = new \WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => max(1, min(12, absint($s['count'] ?? 3))), 'ignore_sticky_posts' => true));
         echo '<section class="iki-el-blog"><div class="wrap">';
         $this->section_heading('OUR BLOGS', $s['heading'] ?? 'Guides & stories');
         if ($q->have_posts()) {
