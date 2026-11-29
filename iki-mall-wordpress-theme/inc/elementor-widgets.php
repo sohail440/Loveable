@@ -62,13 +62,38 @@ class IKI_Mall_Elementor_Products_Widget extends \Elementor\Widget_Base {
             return;
         }
         $s = $this->get_settings_for_display();
-        $atts = array(
-            "limit" => max(1, min(24, absint($s["limit"]))),
-            "columns" => max(2, min(5, absint($s["columns"]))),
-            "orderby" => sanitize_key($s["orderby"]),
-            "paginate" => "false",
+        $args = array(
+            "status" => "publish",
+            "limit" => max(1, min(24, absint($s["limit"] ?? 8))),
+            "orderby" => sanitize_key($s["orderby"] ?? "date"),
+            "order" => "DESC",
+            "return" => "objects",
         );
-        if (!empty($s["category"])) { $atts["category"] = sanitize_title($s["category"]); }
-        echo do_shortcode("[products " . implode(" ", array_map(function($k, $v) { return $k . '="' . esc_attr($v) . '"'; }, array_keys($atts), $atts)) . "]");
-    }
-}
+        if (!empty($s["category"])) { $args["category"] = array(sanitize_title($s["category"])); }
+        $products = wc_get_products($args);
+        echo '<section class="iki-el-products"><div class="wrap">';
+        if (!empty($s["eyebrow"]) || !empty($s["heading"]) || !empty($s["description"])) {
+            echo '<div class="sec-head reveal">';
+            if (!empty($s["eyebrow"])) { echo '<span class="eyebrow">' . esc_html($s["eyebrow"]) . '</span>'; }
+            if (!empty($s["heading"])) { echo '<h2>' . esc_html($s["heading"]) . '</h2>'; }
+            if (!empty($s["description"])) { echo '<p>' . esc_html($s["description"]) . '</p>'; }
+            echo '</div>';
+        }
+        if ($products) {
+            echo '<div class="grid">';
+            foreach ($products as $product) {
+                if (!$product instanceof \\WC_Product) { continue; }
+                $url = get_permalink($product->get_id());
+                $image = $product->get_image("woocommerce_thumbnail", array("loading" => "lazy"));
+                echo '<article class="pcard"><a href="' . esc_url($url) . '"><div class="pi">' . $image . '</div><div class="pb">';
+                echo '<h3>' . esc_html($product->get_name()) . '</h3>';
+                echo '<div class="price">' . wp_kses_post($product->get_price_html()) . '</div>';
+                if ($product->get_average_rating()) { echo '<span class="stars" aria-label="' . esc_attr(sprintf(__("%s out of 5 stars", "iki-mall"), $product->get_average_rating())) . '">' . esc_html(str_repeat("★", (int) round((float) $product->get_average_rating()))) . '</span>'; }
+                echo '</div></a></article>';
+            }
+            echo '</div>';
+        } else {
+            echo '<p>' . esc_html__("No products are available yet.", "iki-mall") . '</p>';
+        }
+        echo '</div></section>';
+    }}
