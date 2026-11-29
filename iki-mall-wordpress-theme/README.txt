@@ -13,9 +13,9 @@ INSTALLATION
 3. Install and activate Elementor and WooCommerce.
 4. Upload the supplied assets folder into this theme at /assets/ (keep the original folder structure).
 5. Keep the supplied data files in /data/; the legacy IKI front-end scripts read their JSON data from there.
-6. Create the required pages and assign the legacy IKI page templates only where you want to keep the original legacy layout.
+6. Create the Home, Shop, Cart, Checkout, About, Contact and FAQ pages as needed. Assign the Cart Page and Checkout Page templates to the matching WooCommerce pages, or use WooCommerce's default page content.
 7. To build a page with Elementor, edit that page with Elementor and save. Elementor-built pages automatically render through the theme's Elementor content template.
-8. Set the homepage in Settings > Reading.
+8. Set the homepage in Settings > Reading. In WooCommerce > Settings > Advanced, assign the Cart and Checkout pages.
 
 ELEMENTOR
 - Elementor content is rendered from the WordPress page content, not embedded in a single HTML widget.
