@@ -20,8 +20,16 @@ INSTALLATION
 ELEMENTOR
 - Elementor content is rendered from the WordPress page content, not embedded in a single HTML widget.
 - The IKI Mall category in Elementor includes:
-  * IKI Editorial Section: editable eyebrow, heading, text, image and button.
+  * IKI Hero Banner: editable background/product images, heading, copy, overlay, text colour and CTA.
+  * IKI Announcement Marquee: repeatable announcement text items.
+  * IKI Category Cards: repeatable category cards with image, caption and link.
+  * IKI Editorial Section: editable eyebrow, heading, rich text, image and button.
+  * IKI Promotion Banner: editable offer copy, image and CTA.
   * IKI WooCommerce Products: live WooCommerce product query with editable count, columns, order and optional category slug.
+  * IKI Store Statistics: repeatable number/label counters.
+  * IKI Testimonials: repeatable customer quotes and attribution.
+  * IKI Latest Blog Posts: live WordPress posts grid.
+  * IKI Membership CTA: editable background image, copy and CTA.
 - Elementor Theme Builder core locations are registered for header/footer templates.
 - Existing IKI templates remain available as legacy fallbacks. They are not automatically converted into Elementor sections; rebuild a legacy page in Elementor to make its content editable.
 
