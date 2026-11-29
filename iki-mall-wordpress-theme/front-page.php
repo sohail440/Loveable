@@ -171,7 +171,7 @@ get_header();
         '<div class="hero-callout" style="' + (callouts[i] || callouts[0]) + '">' + IKI.esc(s.callout) + '<span class="line"></span></div>' +
         '<div class="hero-text"><span class="pill">' + IKI.esc(s.pill) + '</span>' +
         '<h2>' + IKI.esc(s.title || s.name) + '</h2>' +
-        '<a class="btn light" href="product.html?slug=' + encodeURIComponent(s.slug) + '"><span class="flip"><b class="f1">Shop Now</b><b class="f2">Shop Now</b></span></a></div></div>';
+        '<a class="btn light" href="/product/' + encodeURIComponent(s.slug) + '"><span class="flip"><b class="f1">Shop Now</b><b class="f2">Shop Now</b></span></a></div></div>';
     }).join('');
     dots.innerHTML = slides.map(function (_, i) {
       return '<button data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>';
@@ -281,7 +281,7 @@ get_header();
         var prices = inCat.map(function (p) { return p.price; });
         var range = prices.length ? IKI.fmt(Math.min.apply(null, prices)) + ' – ' + IKI.fmt(Math.max.apply(null, prices)) : 'Coming soon';
         var img = a['cat_' + catAssets[cat]];
-        return '<a class="cat-card" href="shop.html?cat=' + encodeURIComponent(cat) + '"><img loading="lazy" src="' + img + '" alt="' + cat + '">' +
+        return '<a class="cat-card" href="/shop/?cat=' + encodeURIComponent(cat) + '"><img loading="lazy" src="' + img + '" alt="' + cat + '">' +
           '<span class="count">' + inCat.length + ' products</span><h3>' + cat.replace('IKI ', '') + '</h3><div class="range">' + range + '</div></a>';
       }).join('');
       $('cat-track').innerHTML = cards;
@@ -365,7 +365,7 @@ get_header();
   /* ---------- blogs (Furnexa overlay cards) ---------- */
   IKI.posts().then(function (posts) {
     $('blog-grid').innerHTML = posts.slice(0, 3).map(function (p) {
-      return '<a class="bpost reveal" href="article.html?slug=' + encodeURIComponent(p.slug) + '"><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '">' +
+      return '<a class="bpost reveal" href="/blog/?post=' + encodeURIComponent(p.slug) + '"><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '">' +
         '<span class="bp-cap"><span class="bp-tag">' + IKI.esc(p.topic) + '</span><h3>' + IKI.esc(p.title) + '</h3></span></a>';
     }).join('');
     IKI.initReveals();
