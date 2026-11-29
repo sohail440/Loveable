@@ -226,8 +226,8 @@
       products().then(function (items) {
         var p = items.find(function (item) { return item.slug === slug; });
         if (p && p.id) {
-          var url = new URL(window.location.href);
-          url.search = ''; url.searchParams.set('add-to-cart', p.id); url.searchParams.set('quantity', Math.max(1, Number(quantity) || 1));
+          var url = new URL(productURL(p), window.location.origin);
+          url.searchParams.set('add-to-cart', p.id); url.searchParams.set('quantity', Math.max(1, Number(quantity) || 1));
           window.location.href = url.toString();
         } else { toast('Product is not available in the WooCommerce catalogue yet.'); }
       });
