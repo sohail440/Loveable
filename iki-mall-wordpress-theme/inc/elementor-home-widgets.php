@@ -219,6 +219,20 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
     }
     protected function render() {
         $s = $this->get_settings_for_display();
+        $items = !empty($s['items']) ? $s['items'] : array();
+        if (!$items) {
+            foreach (array('testimonials.json', 'reviews.json') as $review_file) {
+                $path = get_template_directory() . '/data/' . $review_file;
+                if (!file_exists($path)) { continue; }
+                $decoded = json_decode(file_get_contents($path), true);
+                if (isset($decoded['testimonials']) && is_array($decoded['testimonials'])) { $items = $decoded['testimonials']; }
+                elseif (isset($decoded['reviews']) && is_array($decoded['reviews'])) { $items = $decoded['reviews']; }
+                elseif (isset($decoded['items']) && is_array($decoded['items'])) { $items = $decoded['items']; }
+                elseif (is_array($decoded) && array_is_list($decoded)) { $items = $decoded; }
+                if ($items) { break; }
+            }
+        }
+        if (!$items) { return; }
         if (empty($s['items'])) { return; }
         $id = esc_attr($this->get_id());
         echo '<section class="dark dark-rot iki-el-testimonials"><div class="wrap"><div class="sec-head reveal">';
@@ -226,7 +240,7 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
         echo '<h2>' . esc_html($s['heading'] ?? 'Real reviews, real people') . '</h2>';
         if (!empty($s['description'])) { echo '<p>' . esc_html($s['description']) . '</p>'; }
         echo '</div><div class="tst-viewport reveal"><div class="tst-track">';
-        foreach (($s['items'] ?? array()) as $item) {
+        foreach ($items as $item) {
             $name = $item['name'] ?? 'Customer';
             $photo = !empty($item['photo']['url']) ? '<img loading="lazy" src="' . esc_url($item['photo']['url']) . '" alt="' . esc_attr($name) . '">' : '<span>' . esc_html(implode('', array_map(function($part) { return strtoupper(substr($part, 0, 1)); }, preg_split('/\s+/', trim($name))))) . '</span>';
             $product = !empty($item['product_image']['url']) ? '<img loading="lazy" src="' . esc_url($item['product_image']['url']) . '" alt="">' : '';
