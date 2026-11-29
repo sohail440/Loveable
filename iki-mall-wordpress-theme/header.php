@@ -26,5 +26,7 @@
       </a>
       <?php endif; ?>
     </div>
+  <button class="icon-btn burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="iki-mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <div class="iki-mobile-menu" id="iki-mobile-menu" hidden><?php wp_nav_menu(array("theme_location"=>"primary","container"=>false,"fallback_cb"=>"iki_mall_primary_menu_fallback","depth"=>1)); ?></div>
 </header>
