@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<header id="site-header"></header>
+
 
 <div class="page-hero"><div class="wrap">
   <span class="eyebrow">Checkout</span>
@@ -56,8 +56,8 @@ get_header();
   </div>
 </section>
 
-<footer class="site" id="site-footer"></footer>
-<script src="assets/js/app.js"></script>
+
+
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
