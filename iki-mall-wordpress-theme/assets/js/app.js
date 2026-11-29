@@ -239,6 +239,6 @@
     products: products, assets: assets, settings: settings, site: site, posts: posts,
     testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels, initTestimonialCarousels: initTestimonialCarousels
   };
-  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initTestimonialCarousels(); });
-  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); });
+  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); });
+  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); });
 })(window, document);
