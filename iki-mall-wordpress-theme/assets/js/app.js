@@ -94,7 +94,7 @@
   function posts() {
     return getJSON('data/posts.json').then(function (data) {
       var local = firstArray(data, ['posts', 'items']).map(function (p) {
-        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.cover || ''), topic: p.topic || p.category || '', url: p.url || p.link || (p.slug ? window.location.origin + '/blog/?post=' + encodeURIComponent(p.slug) : ''), date: p.date || '', excerpt: p.excerpt || '', content: p.content || p.body || '' };
+        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.image_url || p.cover || p.thumbnail || ''), topic: p.topic || p.category || '', url: p.url || p.link || (p.slug ? window.location.origin + '/blog/?post=' + encodeURIComponent(p.slug) : ''), date: p.date || '', excerpt: p.excerpt || '', content: p.content || p.body || '' };
       });
       if (local.length) return local;
       throw new Error('No local posts');
