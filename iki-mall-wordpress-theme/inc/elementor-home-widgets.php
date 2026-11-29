@@ -99,7 +99,6 @@ class IKI_Mall_Elementor_Marquee_Widget extends IKI_Mall_Elementor_Base {
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        if (empty($s['items'])) { return; }
         $one = '';
         foreach ($s['items'] as $item) { if (!empty($item['text'])) { $one .= '<span>' . esc_html($item['text']) . '</span><i aria-hidden="true">•</i>'; } }
         if (!$one) { return; }
@@ -241,11 +240,17 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
         if (!empty($s['description'])) { echo '<p>' . esc_html($s['description']) . '</p>'; }
         echo '</div><div class="tst-viewport reveal"><div class="tst-track">';
         foreach ($items as $item) {
-            $name = $item['name'] ?? 'Customer';
-            $photo = !empty($item['photo']['url']) ? '<img loading="lazy" src="' . esc_url($item['photo']['url']) . '" alt="' . esc_attr($name) . '">' : '<span>' . esc_html(implode('', array_map(function($part) { return strtoupper(substr($part, 0, 1)); }, preg_split('/\s+/', trim($name))))) . '</span>';
-            $product = !empty($item['product_image']['url']) ? '<img loading="lazy" src="' . esc_url($item['product_image']['url']) . '" alt="">' : '';
+            $quote = $item['quote'] ?? $item['body'] ?? $item['review'] ?? '';
+            if (!$quote) { continue; }
+            $name = $item['name'] ?? $item['author'] ?? 'Customer';
+            $photo_value = $item['photo'] ?? $item['avatar'] ?? '';
+            $photo_url = is_array($photo_value) ? ($photo_value['url'] ?? $photo_value['src'] ?? '') : $photo_value;
+            $photo = $photo_url ? '<img loading="lazy" src="' . esc_url($photo_url) . '" alt="' . esc_attr($name) . '">' : '<span>' . esc_html(implode('', array_map(function($part) { return strtoupper(substr($part, 0, 1)); }, preg_split('/\s+/', trim($name))))) . '</span>';
+            $product_value = $item['product_image'] ?? '';
+            $product_url = is_array($product_value) ? ($product_value['url'] ?? $product_value['src'] ?? '') : $product_value;
+            $product = $product_url ? '<img loading="lazy" src="' . esc_url($product_url) . '" alt="">' : '';
             $rating = max(1, min(5, absint($item['rating'] ?? 5)));
-            echo '<article class="tst"><div class="photo">' . $photo . '</div><div><div class="qmark">&ldquo;</div><blockquote>' . esc_html($item['quote'] ?? '') . '</blockquote><div class="who"><b>' . esc_html($name) . '</b>' . esc_html($item['meta'] ?? 'Verified customer') . ' · <span class="stars">' . esc_html(str_repeat('★', $rating)) . '</span></div></div><div class="prod">' . $product . '</div></article>';
+            echo '<article class="tst"><div class="photo">' . $photo . '</div><div><div class="qmark">&ldquo;</div><blockquote>' . esc_html($quote) . '</blockquote><div class="who"><b>' . esc_html($name) . '</b>' . esc_html($item['meta'] ?? $item['location'] ?? 'Verified customer') . ' · <span class="stars">' . esc_html(str_repeat('★', $rating)) . '</span></div></div><div class="prod">' . $product . '</div></article>';
         }
         echo '</div></div><div class="tst-nav"><button class="round-arrow light" type="button" data-iki-tst-prev="' . $id . '" aria-label="' . esc_attr__('Previous review', 'iki-mall') . '">←</button><button class="round-arrow light" type="button" data-iki-tst-next="' . $id . '" aria-label="' . esc_attr__('Next review', 'iki-mall') . '">→</button></div></div></section>';
     }
