@@ -219,6 +219,7 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
     }
     protected function render() {
         $s = $this->get_settings_for_display();
+        if (empty($s['items'])) { return; }
         $id = esc_attr($this->get_id());
         echo '<section class="dark dark-rot iki-el-testimonials"><div class="wrap"><div class="sec-head reveal">';
         echo '<span class="eyebrow" style="color:#999">' . esc_html__('TRUSTED BY CUSTOMERS', 'iki-mall') . '</span>';
