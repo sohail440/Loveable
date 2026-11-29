@@ -47,8 +47,8 @@
     var cats = (p.categories || []).map(function (c) { return typeof c === 'string' ? c : c.name; }).filter(Boolean);
     return {
       id: p.id, slug: p.slug || '', name: p.name || '', image: assetURL(image),
-      price: Number(p.price || (p.prices && p.prices.price) || 0),
-      regular_price: Number(p.regular_price || (p.prices && p.prices.regular_price) || 0),
+      price: Number(p.price || (p.prices && p.prices.price) || 0) / (p.prices && p.prices.currency_minor_unit != null ? Math.pow(10, Number(p.prices.currency_minor_unit)) : 1),
+      regular_price: Number(p.regular_price || (p.prices && p.prices.regular_price) || 0) / (p.prices && p.prices.currency_minor_unit != null ? Math.pow(10, Number(p.prices.currency_minor_unit)) : 1),
       rating: Number(p.rating || p.average_rating || 0),
       reviews: Number(p.reviews || p.review_count || 0),
       category: p.category || cats[0] || '', categories: cats,
@@ -86,12 +86,12 @@
   function posts() {
     return getJSON('data/posts.json').then(function (data) {
       return firstArray(data, ['posts', 'items']).map(function (p) {
-        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.cover || ''), topic: p.topic || p.category || '' };
+        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.cover || ''), topic: p.topic || p.category || '', url: p.url || p.link || '', date: p.date || '', excerpt: p.excerpt || '' };
       });
     }).catch(function () {
       return fetch(window.location.origin + '/wp-json/wp/v2/posts?per_page=3&_embed')
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (items) { return items.map(function (p) { var media = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0]; return { slug:p.slug, title:p.title.rendered.replace(/<[^>]*>/g,''), image:media ? media.source_url : '', topic:'BLOG' }; }); })
+        .then(function (items) { return items.map(function (p) { var media = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0]; return { slug:p.slug, title:p.title.rendered.replace(/<[^>]*>/g,''), image:media ? media.source_url : '', topic:'BLOG', url:p.link, date:p.date ? new Date(p.date).toLocaleDateString() : '', excerpt:p.excerpt && p.excerpt.rendered ? p.excerpt.rendered.replace(/<[^>]*>/g,'') : '' }; }); })
         .catch(function () { return []; });
     });
   }
