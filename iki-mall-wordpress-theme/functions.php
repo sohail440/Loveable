@@ -47,7 +47,7 @@ function iki_mall_scripts() {
     wp_enqueue_style("iki-style", get_stylesheet_uri(), array(), wp_get_theme()->get("Version"));
     $app = get_template_directory() . "/assets/js/app.js";
     if (file_exists($app) && !is_admin()) {
-        wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), filemtime($app), true);
+        wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), filemtime($app), false);
         wp_localize_script("iki-app", "ikiMallTheme", array("themeUrl" => get_template_directory_uri()));
     }
 }
