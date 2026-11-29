@@ -52,7 +52,7 @@
       rating: Number(p.rating || p.average_rating || 0),
       reviews: Number(p.reviews || p.review_count || 0),
       category: p.category || cats[0] || '', categories: cats,
-      in_stock: p.in_stock !== false && p.is_in_stock !== false,
+      in_stock: !(p.in_stock === false || p.in_stock === 0 || p.in_stock === '0' || p.in_stock === 'false' || p.is_in_stock === false || p.stock_status === 'outofstock'),
       short: p.short || p.short_description || '', description: p.description || '',
       permalink: p.permalink || ''
     };
