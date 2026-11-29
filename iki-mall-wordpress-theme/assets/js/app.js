@@ -139,6 +139,23 @@
 
 
 
+
+  function initEditorialParallax() {
+    var images = Array.prototype.slice.call(document.querySelectorAll('.iki-elementor-editorial .split figure img'));
+    if (!images.length || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var ticking = false;
+    function update() {
+      images.forEach(function (img) {
+        var rect = img.parentElement.getBoundingClientRect();
+        var progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+        img.style.transform = 'translate3d(0,' + (-7 + progress * 7).toFixed(2) + '%,0)';
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
   function initElementorCounters() {
     var nodes = document.querySelectorAll('.iki-el-why [data-iki-count]:not([data-iki-counted])');
     function animate(el) {
@@ -278,8 +295,8 @@
     esc: esc, fmt: money, stars: stars, initials: initials, flipBtn: flipBtn, toast: toast,
     initReveals: initReveals, cardHTML: cardHTML, simpleCardHTML: cardHTML,
     products: products, assets: assets, settings: settings, site: site, posts: posts,
-    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels, initTestimonialCarousels: initTestimonialCarousels, initElementorCounters: initElementorCounters
+    testimonials: testimonials, product: product, cart: cart, initElementorHeroes: initElementorHeroes, initCategoryCarousels: initCategoryCarousels, initTestimonialCarousels: initTestimonialCarousels, initElementorCounters: initElementorCounters, initEditorialParallax: initEditorialParallax
   };
-  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initElementorCounters(); });
-  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initElementorCounters(); });
+  document.addEventListener('DOMContentLoaded', function () { initReveals(); initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initElementorCounters(); initEditorialParallax(); });
+  if (window.jQuery) window.jQuery(window).on('elementor/frontend/init', function () { initElementorHeroes(); initCategoryCarousels(); initTestimonialCarousels(); initElementorCounters(); initEditorialParallax(); });
 })(window, document);
