@@ -215,7 +215,11 @@ function iki_mall_import_products() {
         $product->set_manage_stock(false);
         $in_stock = !isset($item["in_stock"]) || filter_var($item["in_stock"], FILTER_VALIDATE_BOOLEAN);
         $product->set_stock_status($in_stock ? "instock" : "outofstock");
-        if (!empty($item["sku"])) { $product->set_sku(sanitize_text_field($item["sku"])); }
+        if (!empty($item["sku"])) {
+            $sku = sanitize_text_field($item["sku"]);
+            $sku_owner = wc_get_product_id_by_sku($sku);
+            if (!$sku_owner || (int) $sku_owner === (int) $product->get_id()) { $product->set_sku($sku); }
+        }
         $product->set_reviews_allowed(true);
 
         $category_names = array();
