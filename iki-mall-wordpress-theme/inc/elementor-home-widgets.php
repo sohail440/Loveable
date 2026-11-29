@@ -138,30 +138,37 @@ class IKI_Mall_Elementor_Category_Cards_Widget extends IKI_Mall_Elementor_Base {
 
 class IKI_Mall_Elementor_Offer_Widget extends IKI_Mall_Elementor_Base {
     public function get_name() { return 'iki-mall-offer'; }
-    public function get_title() { return __('IKI Promotion Banner', 'iki-mall'); }
+    public function get_title() { return __('IKI Promotion Panels', 'iki-mall'); }
     public function get_icon() { return 'eicon-call-to-action'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Promotion', 'iki-mall')));
         $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'LIMITED-TIME OFFER'));
         $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => '50% Off'));
         $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => 'Select Best Sellers'));
-        $this->image_control('image', 'Promotion image');
+        $this->image_control('left_image', 'Left product image');
+        $this->image_control('right_background', 'Right panel background');
+        $this->image_control('right_image', 'Right product image');
+        $this->add_control('left_caption', array('label' => __('Left product caption', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Portable Blender'));
+        $this->add_control('right_caption', array('label' => __('Right product caption', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Power Bank'));
         $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop Deals'));
         $this->link_control('button_link');
-        $this->end_controls_section();
-        $this->start_controls_section('style', array('label' => __('Style', 'iki-mall'), 'tab' => \Elementor\Controls_Manager::TAB_STYLE));
-        $this->add_control('background', array('label' => __('Background color', 'iki-mall'), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#111111', 'selectors' => array('{{WRAPPER}} .iki-el-offer' => 'background-color: {{VALUE}};')));
         $this->end_controls_section();
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        echo '<section class="iki-el-offer"><div class="iki-el-offer__copy">';
-        if (!empty($s['eyebrow'])) { echo '<span class="eyebrow">' . esc_html($s['eyebrow']) . '</span>'; }
-        echo '<h2>' . esc_html($s['heading'] ?? '') . '</h2><p>' . esc_html($s['description'] ?? '') . '</p>';
-        echo $this->button_html($s['button_text'] ?? '', $s['button_link'] ?? array(), 'btn light');
-        echo '</div>';
-        if (!empty($s['image']['url'])) { echo '<div class="iki-el-offer__media"><img loading="lazy" src="' . esc_url($s['image']['url']) . '" alt="' . esc_attr($s['heading'] ?? '') . '"></div>'; }
-        echo '</section>';
+        echo '<section class="iki-el-offer-wrap" style="padding:0"><div class="offer">';
+        echo '<div class="panel side light-p">';
+        if (!empty($s['left_image']['url'])) { echo '<img class="prod" loading="lazy" src="' . esc_url($s['left_image']['url']) . '" alt="' . esc_attr($s['left_caption'] ?? '') . '">'; }
+        if (!empty($s['left_caption'])) { echo '<div class="cap top"><span class="cname">' . esc_html($s['left_caption']) . '</span></div>'; }
+        echo '</div><div class="panel centre d1">';
+        if (!empty($s['eyebrow'])) { echo '<span class="pill">' . esc_html($s['eyebrow']) . '</span>'; }
+        echo '<h3>' . esc_html($s['heading'] ?? '50% Off') . '</h3><p style="color:#ccc">' . esc_html($s['description'] ?? '') . '</p>';
+        echo $this->button_html($s['button_text'] ?? 'Shop Deals', $s['button_link'] ?? array('url' => home_url('/shop/')), 'btn light');
+        echo '</div><div class="panel side d2">';
+        if (!empty($s['right_background']['url'])) { echo '<img class="bgimg" loading="lazy" src="' . esc_url($s['right_background']['url']) . '" alt="">'; }
+        if (!empty($s['right_image']['url'])) { echo '<img class="prod" loading="lazy" src="' . esc_url($s['right_image']['url']) . '" alt="' . esc_attr($s['right_caption'] ?? '') . '">'; }
+        if (!empty($s['right_caption'])) { echo '<div class="cap bottom on-dark"><span class="cname">' . esc_html($s['right_caption']) . '</span></div>'; }
+        echo '</div></div></section>';
     }
 }
 
