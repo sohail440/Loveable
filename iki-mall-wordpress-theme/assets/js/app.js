@@ -92,14 +92,14 @@
   function posts() {
     return getJSON('data/posts.json').then(function (data) {
       var local = firstArray(data, ['posts', 'items']).map(function (p) {
-        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.cover || ''), topic: p.topic || p.category || '', url: p.url || p.link || '', date: p.date || '', excerpt: p.excerpt || '' };
+        return { slug: p.slug || '', title: p.title || p.name || '', image: assetURL(p.image || p.cover || ''), topic: p.topic || p.category || '', url: p.url || p.link || (p.slug ? window.location.origin + '/blog/?post=' + encodeURIComponent(p.slug) : ''), date: p.date || '', excerpt: p.excerpt || '', content: p.content || p.body || '' };
       });
       if (local.length) return local;
       throw new Error('No local posts');
     }).catch(function () {
       return fetch(window.location.origin + '/wp-json/wp/v2/posts?per_page=3&_embed')
         .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (items) { return items.map(function (p) { var media = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0]; return { slug:p.slug, title:p.title.rendered.replace(/<[^>]*>/g,''), image:media ? media.source_url : '', topic:'BLOG', url:p.link, date:p.date ? new Date(p.date).toLocaleDateString() : '', excerpt:p.excerpt && p.excerpt.rendered ? p.excerpt.rendered.replace(/<[^>]*>/g,'') : '' }; }); })
+        .then(function (items) { return items.map(function (p) { var media = p._embedded && p._embedded['wp:featuredmedia'] && p._embedded['wp:featuredmedia'][0]; return { slug:p.slug, title:p.title.rendered.replace(/<[^>]*>/g,''), image:media ? media.source_url : '', topic:'BLOG', url:p.link, date:p.date ? new Date(p.date).toLocaleDateString() : '', excerpt:p.excerpt && p.excerpt.rendered ? p.excerpt.rendered.replace(/<[^>]*>/g,'') : '', content:p.content && p.content.rendered ? p.content.rendered.replace(/<[^>]*>/g,'') : '' }; }); })
         .catch(function () { return []; });
     });
   }
