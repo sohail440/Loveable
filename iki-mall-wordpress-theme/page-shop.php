@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<header id="site-header"></header>
+
 
 <section class="shop-hero" id="shop-hero">
   <img class="bgimg" id="shop-hero-img" alt="" style="display:none">
@@ -55,8 +55,8 @@ get_header();
   </div>
 </section>
 
-<footer class="site" id="site-footer"></footer>
-<script src="assets/js/app.js"></script>
+
+
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
