@@ -156,6 +156,7 @@ function iki_mall_catalogue_data() {
     $decoded = json_decode(file_get_contents($file), true);
     if (json_last_error() !== JSON_ERROR_NONE) { return new WP_Error("iki_data_invalid", __("The bundled products JSON file could not be read.", "iki-mall")); }
     if (isset($decoded["products"]) && is_array($decoded["products"])) { $decoded = $decoded["products"]; }
+    elseif (isset($decoded["items"]) && is_array($decoded["items"])) { $decoded = $decoded["items"]; }
     if (!is_array($decoded)) { return new WP_Error("iki_data_invalid", __("The products file does not contain a product list.", "iki-mall")); }
     return $decoded;
 }
@@ -238,8 +239,9 @@ function iki_mall_import_products() {
         if ($term_ids) { $product->set_category_ids(array_values(array_unique($term_ids))); }
         $product_id = $product->save();
 
-        if ($product_id && !$product->get_image_id() && !empty($item["image"])) {
-            $image = is_array($item["image"]) ? ($item["image"]["url"] ?? $item["image"]["src"] ?? "") : $item["image"];
+        if ($product_id && !$product->get_image_id() && (!empty($item["image"]) || !empty($item["image_url"]) || !empty($item["thumbnail"]))) {
+            $image_value = $item["image"] ?? $item["image_url"] ?? $item["thumbnail"];
+            $image = is_array($image_value) ? ($image_value["url"] ?? $image_value["src"] ?? "") : $image_value;
             $image_id = 0;
             if (is_string($image) && preg_match("#^https?://#i", $image)) {
                 require_once ABSPATH . "wp-admin/includes/media.php";
