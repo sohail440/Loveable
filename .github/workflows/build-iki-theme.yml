@@ -27,10 +27,15 @@ jobs:
           test -f iki-mall-wordpress-theme/functions.php
           test -f iki-mall-wordpress-theme/index.php
           find iki-mall-wordpress-theme -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Extract bundled store data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unar
+          unar -f -o iki-mall-wordpress-theme iki-mall-wordpress-theme/data.rar
       - name: Package theme folder
         run: |
           cd iki-mall-wordpress-theme
-          zip -r ../iki-mall-wordpress-theme.zip . -x "*/.git/*" "*.DS_Store"
+          zip -r ../iki-mall-wordpress-theme.zip . -x "*/.git/*" "*.DS_Store" "data.rar"
       - name: Save ZIP as workflow artifact
         uses: actions/upload-artifact@v4
         with:
