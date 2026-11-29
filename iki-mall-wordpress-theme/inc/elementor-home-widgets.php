@@ -218,3 +218,36 @@ class IKI_Mall_Elementor_Membership_Widget extends IKI_Mall_Elementor_Base {
         echo '</div></section>';
     }
 }
+
+
+class IKI_Mall_Elementor_Blog_Widget extends IKI_Mall_Elementor_Base {
+    public function get_name() { return 'iki-mall-blog'; }
+    public function get_title() { return __('IKI Latest Blog Posts', 'iki-mall'); }
+    public function get_icon() { return 'eicon-posts-grid'; }
+    protected function register_controls() {
+        $this->start_controls_section('content', array('label' => __('Posts', 'iki-mall')));
+        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::TEXT, 'default' => 'Guides & stories'));
+        $this->add_control('count', array('label' => __('Number of posts', 'iki-mall'), 'type' => \\Elementor\\Controls_Manager::NUMBER, 'min' => 1, 'max' => 12, 'default' => 3));
+        $this->end_controls_section();
+    }
+    protected function render() {
+        $s = $this->get_settings_for_display();
+        $q = new \\WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => max(1, min(12, absint($s['count'] ?? 3))), 'ignore_sticky_posts' => true));
+        echo '<section class="iki-el-blog"><div class="wrap">';
+        $this->section_heading('OUR BLOGS', $s['heading'] ?? 'Guides & stories');
+        if ($q->have_posts()) {
+            echo '<div class="blog-grid">';
+            while ($q->have_posts()) {
+                $q->the_post();
+                echo '<a class="bpost" href="' . esc_url(get_permalink()) . '">';
+                if (has_post_thumbnail()) { echo get_the_post_thumbnail(get_the_ID(), 'large', array('loading' => 'lazy')); }
+                echo '<span class="bp-cap"><span class="bp-tag">' . esc_html(get_the_date()) . '</span><h3>' . esc_html(get_the_title()) . '</h3></span></a>';
+            }
+            echo '</div>';
+        } else {
+            echo '<p>' . esc_html__('No blog posts have been published yet.', 'iki-mall') . '</p>';
+        }
+        echo '</div></section>';
+        wp_reset_postdata();
+    }
+}
