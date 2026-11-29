@@ -282,7 +282,7 @@ get_header();
         var prices = inCat.map(function (p) { return p.price; });
         var range = prices.length ? IKI.fmt(Math.min.apply(null, prices)) + ' – ' + IKI.fmt(Math.max.apply(null, prices)) : 'Coming soon';
         var img = a['cat_' + catAssets[cat]];
-        return '<a class="cat-card" href="/shop/?product_cat=' + encodeURIComponent(cat) + '"><img loading="lazy" src="' + img + '" alt="' + cat + '">' +
+        return '<a class="cat-card" href="/shop/?product_cat=' + encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) + '"><img loading="lazy" src="' + img + '" alt="' + cat + '">' +
           '<span class="count">' + inCat.length + ' products</span><h3>' + cat.replace('IKI ', '') + '</h3><div class="range">' + range + '</div></a>';
       }).join('');
       $('cat-track').innerHTML = cards;
