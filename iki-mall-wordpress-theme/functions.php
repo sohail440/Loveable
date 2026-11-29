@@ -48,6 +48,7 @@ function iki_mall_scripts() {
     $app = get_template_directory() . "/assets/js/app.js";
     if (file_exists($app) && !is_admin()) {
         wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), filemtime($app), true);
+        wp_localize_script("iki-app", "ikiMallTheme", array("themeUrl" => get_template_directory_uri()));
     }
 }
 add_action("wp_enqueue_scripts", "iki_mall_scripts");
