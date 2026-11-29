@@ -214,7 +214,7 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
         $rep->add_control('rating', array('label' => __('Rating', 'iki-mall'), 'type' => \Elementor\Controls_Manager::SELECT, 'default' => '5', 'options' => array('1'=>'1 star','2'=>'2 stars','3'=>'3 stars','4'=>'4 stars','5'=>'5 stars')));
         $rep->add_control('photo', array('label' => __('Customer photo (optional)', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
         $rep->add_control('product_image', array('label' => __('Product image (optional)', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
-        $this->add_control('items', array('label' => __('Reviews', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(array('quote' => 'Great quality and quick delivery.', 'name' => 'Customer', 'meta' => 'Verified customer', 'rating' => '5')), 'title_field' => '{{{ name }}}'));
+        $this->add_control('items', array('label' => __('Reviews', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(), 'title_field' => '{{{ name }}}'));
         $this->end_controls_section();
     }
     protected function render() {
@@ -318,9 +318,13 @@ class IKI_Mall_Elementor_Why_Widget extends IKI_Mall_Elementor_Base {
         if (!empty($s['sentence'])) { echo '<div class="why-sentence reveal" style="margin-top:16px">' . wp_kses_post($s['sentence']) . '</div>'; }
         echo '<div class="counters">';
         foreach (($s['items'] ?? array()) as $item) {
-            $count = absint($item['number'] ?? 0);
-            $suffix = $item['suffix'] ?? '';
-            echo '<div class="counter"><div class="num" data-iki-count="' . esc_attr($count) . '" data-iki-suffix="' . esc_attr($suffix) . '"></div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
+            $number = (string) ($item['number'] ?? '');
+            $suffix = (string) ($item['suffix'] ?? '');
+            if ($number !== '' && ctype_digit($number)) {
+                echo '<div class="counter"><div class="num" data-iki-count="' . esc_attr($number) . '" data-iki-suffix="' . esc_attr($suffix) . '"></div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
+            } else {
+                echo '<div class="counter"><div class="num">' . esc_html($number . $suffix) . '</div><p>' . esc_html($item['label'] ?? '') . '</p></div>';
+            }
         }
         echo '</div></div></section>';
     }
