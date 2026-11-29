@@ -34,3 +34,33 @@ function iki_mall_scripts() {
     wp_enqueue_script("iki-app", get_template_directory_uri() . "/assets/js/app.js", array(), "1.0.0", true);
 }
 add_action("wp_enqueue_scripts", "iki_mall_scripts");
+
+// Elementor compatibility: let Elementor render its native page content on
+// pages built with the editor, while retaining the original IKI templates
+// as the fallback for pages that have not been rebuilt yet.
+function iki_mall_elementor_support() {
+    add_theme_support("elementor");
+    add_theme_support("align-wide");
+    add_theme_support("responsive-embeds");
+}
+add_action("after_setup_theme", "iki_mall_elementor_support", 20);
+
+function iki_mall_use_elementor_canvas($template) {
+    if (!is_page() && !is_front_page()) {
+        return $template;
+    }
+
+    if (!did_action("elementor/loaded")) {
+        return $template;
+    }
+
+    $post_id = get_queried_object_id();
+    if (!$post_id || get_post_meta($post_id, "_elementor_edit_mode", true) !== "builder") {
+        return $template;
+    }
+
+    $elementor_template = get_template_directory() . "/elementor-canvas.php";
+    return file_exists($elementor_template) ? $elementor_template : $template;
+}
+add_filter("template_include", "iki_mall_use_elementor_canvas", 99);
+
