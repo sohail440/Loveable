@@ -365,7 +365,7 @@ get_header();
   /* ---------- blogs (Furnexa overlay cards) ---------- */
   IKI.posts().then(function (posts) {
     $('blog-grid').innerHTML = posts.slice(0, 3).map(function (p) {
-      return '<a class="bpost reveal" href="/blog/?post=' + encodeURIComponent(p.slug) + '"><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '">' +
+      return '<a class="bpost reveal" href="' + IKI.esc(p.url || '/blog/') + '"'><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '">' +
         '<span class="bp-cap"><span class="bp-tag">' + IKI.esc(p.topic) + '</span><h3>' + IKI.esc(p.title) + '</h3></span></a>';
     }).join('');
     IKI.initReveals();
