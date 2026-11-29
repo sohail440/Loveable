@@ -35,38 +35,54 @@ abstract class IKI_Mall_Elementor_Base extends \Elementor\Widget_Base {
 
 class IKI_Mall_Elementor_Hero_Widget extends IKI_Mall_Elementor_Base {
     public function get_name() { return 'iki-mall-hero'; }
-    public function get_title() { return __('IKI Hero Banner', 'iki-mall'); }
+    public function get_title() { return __('IKI Hero Slider', 'iki-mall'); }
     public function get_icon() { return 'eicon-slider-push'; }
     protected function register_controls() {
-        $this->start_controls_section('content', array('label' => __('Hero content', 'iki-mall')));
-        $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'NEW SEASON'));
-        $this->add_control('heading', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Quality for everyday life'));
-        $this->add_control('description', array('label' => __('Description', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXTAREA));
-        $this->image_control('background', 'Background image');
-        $this->image_control('product_image', 'Foreground product image');
-        $this->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop Now'));
-        $this->link_control('button_link');
+        $this->start_controls_section('content', array('label' => __('Hero slides', 'iki-mall')));
+        $rep = new \Elementor\Repeater();
+        $rep->add_control('name', array('label' => __('Product name', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Featured product'));
+        $rep->add_control('title', array('label' => __('Heading', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Quality for everyday life'));
+        $rep->add_control('pill', array('label' => __('Small label', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'NEW ARRIVAL'));
+        $rep->add_control('callout', array('label' => __('Image callout', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT));
+        $rep->add_control('background', array('label' => __('Background image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $rep->add_control('product_image', array('label' => __('Product image', 'iki-mall'), 'type' => \Elementor\Controls_Manager::MEDIA));
+        $rep->add_control('button_text', array('label' => __('Button text', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'Shop Now'));
+        $rep->add_control('button_link', array('label' => __('Button link', 'iki-mall'), 'type' => \Elementor\Controls_Manager::URL, 'placeholder' => 'https://'));
+        $this->add_control('slides', array('label' => __('Slides', 'iki-mall'), 'type' => \Elementor\Controls_Manager::REPEATER, 'fields' => $rep->get_controls(), 'default' => array(
+            array('name' => 'Featured product 1', 'title' => 'Quality for everyday life', 'pill' => 'NEW ARRIVAL'),
+            array('name' => 'Featured product 2', 'title' => 'Everyday essentials, reimagined', 'pill' => 'BEST SELLER'),
+            array('name' => 'Featured product 3', 'title' => 'Made for your daily routine', 'pill' => 'JUST DROPPED'),
+            array('name' => 'Featured product 4', 'title' => 'Discover something better', 'pill' => 'EXPLORE IKI'),
+        ), 'title_field' => '{{{ name }}}'));
         $this->end_controls_section();
         $this->start_controls_section('style', array('label' => __('Style', 'iki-mall'), 'tab' => \Elementor\Controls_Manager::TAB_STYLE));
-        $this->add_control('overlay', array('label' => __('Dark overlay', 'iki-mall'), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array('%'), 'range' => array('%' => array('min' => 0, 'max' => 80)), 'default' => array('unit' => '%', 'size' => 25)));
-        $this->add_control('text_color', array('label' => __('Text color', 'iki-mall'), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#ffffff'));
+        $this->add_control('overlay', array('label' => __('Dark overlay', 'iki-mall'), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array('%'), 'range' => array('%' => array('min' => 0, 'max' => 80)), 'default' => array('unit' => '%', 'size' => 20)));
         $this->end_controls_section();
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        $bg = !empty($s['background']['url']) ? esc_url($s['background']['url']) : '';
-        $fg = !empty($s['product_image']['url']) ? esc_url($s['product_image']['url']) : '';
-        $overlay = isset($s['overlay']['size']) ? max(0, min(80, (float)$s['overlay']['size'])) / 100 : .25;
-        $color = !empty($s['text_color']) ? esc_attr($s['text_color']) : '#fff';
-        echo '<section class="iki-el-hero" style="--iki-overlay:' . esc_attr($overlay) . ';--iki-hero-text:' . $color . ';' . ($bg ? 'background-image:url(' . $bg . ');' : '') . '">';
-        echo '<div class="iki-el-hero__inner"><div class="iki-el-hero__copy">';
-        if (!empty($s['eyebrow'])) { echo '<span class="eyebrow">' . esc_html($s['eyebrow']) . '</span>'; }
-        if (!empty($s['heading'])) { echo '<h1>' . esc_html($s['heading']) . '</h1>'; }
-        if (!empty($s['description'])) { echo '<p>' . esc_html($s['description']) . '</p>'; }
-        echo $this->button_html($s['button_text'] ?? '', $s['button_link'] ?? array(), 'btn light');
-        echo '</div>';
-        if ($fg) { echo '<img class="iki-el-hero__product" src="' . $fg . '" alt="' . esc_attr($s['heading'] ?? '') . '">'; }
-        echo '</div></section>';
+        $slides = !empty($s['slides']) ? $s['slides'] : array();
+        if (!$slides) { return; }
+        $positions = array('pos-r', 'pos-c', 'pos-r', 'pos-l');
+        $callouts = array('left:45%;top:57%', 'left:36%;top:52%', 'left:43%;top:58%', 'left:11%;top:50%');
+        $overlay = isset($s['overlay']['size']) ? max(0, min(80, (float) $s['overlay']['size'])) / 100 : .2;
+        $id = 'iki-hero-' . esc_attr($this->get_id());
+        echo '<section class="hero iki-el-layered-hero" id="' . $id . '" style="--iki-overlay:' . esc_attr($overlay) . '"><div class="hero-track">';
+        foreach ($slides as $i => $slide) {
+            $bg = !empty($slide['background']['url']) ? esc_url($slide['background']['url']) : '';
+            $fg = !empty($slide['product_image']['url']) ? esc_url($slide['product_image']['url']) : '';
+            $link = !empty($slide['button_link']['url']) ? esc_url($slide['button_link']['url']) : esc_url(home_url('/shop/'));
+            $target = !empty($slide['button_link']['is_external']) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            echo '<div class="hero-slide" style="top:' . esc_attr($i * 100) . '%"><div class="hero-bg"' . ($bg ? ' style="background-image:url(' . $bg . ')"' : '') . '></div><div class="hero-wordmark">IKIMALL</div>';
+            if ($fg) { echo '<img class="hero-fg ' . esc_attr($positions[$i % 4]) . '" src="' . $fg . '" alt="' . esc_attr($slide['name'] ?? '') . '">'; }
+            if (!empty($slide['callout'])) { echo '<div class="hero-callout" style="' . esc_attr($callouts[$i % 4]) . '">' . esc_html($slide['callout']) . '<span class="line"></span></div>'; }
+            echo '<div class="hero-text">';
+            if (!empty($slide['pill'])) { echo '<span class="pill">' . esc_html($slide['pill']) . '</span>'; }
+            echo '<h2>' . esc_html($slide['title'] ?? $slide['name'] ?? '') . '</h2><a class="btn light" href="' . $link . '"' . $target . '><span class="flip"><b class="f1">' . esc_html($slide['button_text'] ?? 'Shop Now') . '</b><b class="f2">' . esc_html($slide['button_text'] ?? 'Shop Now') . '</b></span></a></div></div>';
+        }
+        echo '</div><div class="hero-dots">';
+        foreach ($slides as $i => $slide) { echo '<button type="button" data-iki-slide="' . esc_attr($i) . '" aria-label="' . esc_attr(sprintf(__('Go to slide %d', 'iki-mall'), $i + 1)) . '"></button>'; }
+        echo '</div><div class="hero-hint">' . esc_html__('Drag up / down', 'iki-mall') . '</div></section>';
     }
 }
 
