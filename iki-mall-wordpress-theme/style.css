@@ -556,3 +556,13 @@ nav.main li{list-style:none}
 .iki-el-testimonials .tst .prod img{width:100%;height:100%;object-fit:contain}
 .iki-el-testimonials .tst-nav{position:relative;z-index:2;display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 .iki-el-testimonials .tst-track{will-change:transform}
+
+.iki-el-membership.membership{display:block;position:relative;min-height:0;padding:0;background:none;border-radius:0;overflow:hidden}
+.iki-el-membership.membership img.bg{width:100%;height:520px;object-fit:cover}
+.iki-el-membership.membership .overlay{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(21,21,21,.72),rgba(21,21,21,.15))}
+.iki-el-membership.membership .inner{max-width:560px;color:#fff}
+.iki-el-membership.membership h2{font-size:clamp(32px,4vw,52px);margin:12px 0 14px}
+.iki-el-membership.membership p{color:#ddd;line-height:1.6;margin-bottom:26px}
+.iki-el-instagram .insta-strip>a{display:block;flex:0 0 auto}
+.iki-el-instagram .insta-strip>a img{display:block}
+@media(max-width:820px){.iki-el-membership.membership img.bg{height:440px}}
