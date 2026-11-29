@@ -608,3 +608,13 @@ nav.main li{list-style:none}
 
 .iki-el-membership.membership{background:#222}
 .iki-el-layered-hero .hero-bg{background-color:#161616}
+
+.iki-footer-inner{display:block}
+.iki-footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding:56px 0;border-top:1px solid rgba(255,255,255,.12);margin-top:34px}
+.iki-footer-cols ul{list-style:none;padding:0;margin:0}
+.iki-footer-cols a{display:block;padding:5px 0;color:#e6e6e6;font-size:15px}
+.iki-footer-cols a:hover{text-decoration:underline}
+.iki-footer-cols h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--font-mono);font-weight:400;margin-bottom:18px;color:#bbb}
+.iki-footer-cols p{color:#bbb;line-height:1.7;font-size:15px}
+@media(max-width:820px){.iki-footer-cols{grid-template-columns:1fr 1fr;gap:28px}.iki-footer-inner .wordmark{font-size:clamp(54px,15vw,110px)}}
+@media(max-width:520px){.iki-footer-cols{grid-template-columns:1fr}}
