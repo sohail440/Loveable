@@ -1,4 +1,4 @@
-<footer id="site-footer"></footer>
+<footer class="site" id="site-footer"></footer>
 <?php wp_footer(); ?>
 </body>
 </html>
