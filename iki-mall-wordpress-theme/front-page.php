@@ -246,11 +246,12 @@ get_header();
 
   /* ---------- assets-driven images ---------- */
   IKI.assets().then(function (a) {
-    $('editorial-main').src = a.editorial_main; $('editorial-small').src = a.editorial_small;
-    $('off-left-img').src = a.hero_fg4; $('off-right-bg').src = a.hero_bg2; $('off-right-img').src = a.hero_fg1;
-    $('membership-img').src = a.membership;
-    var instaImgs = [a.insta1, a.insta2, a.insta3, a.insta4, a.insta5, a.insta6];
-    var strip = instaImgs.map(function (src) { return '<img loading="lazy" src="' + src + '" alt="IKI Mall on Instagram">'; }).join('');
+    function setImage(id, src) { var el = $(id); if (el && src) el.src = src; }
+    setImage('editorial-main', a.editorial_main); setImage('editorial-small', a.editorial_small);
+    setImage('off-left-img', a.hero_fg4); setImage('off-right-bg', a.hero_bg2); setImage('off-right-img', a.hero_fg1);
+    setImage('membership-img', a.membership);
+    var instaImgs = [a.insta1, a.insta2, a.insta3, a.insta4, a.insta5, a.insta6].filter(Boolean);
+    var strip = instaImgs.map(function (src) { return '<img loading="lazy" src="' + IKI.esc(src) + '" alt="IKI Mall on Instagram">'; }).join('');
     $('insta-strip').innerHTML = strip + strip; /* duplicated for the seamless loop */
   });
 
@@ -339,6 +340,7 @@ get_header();
   Promise.all([IKI.testimonials(), IKI.products()]).then(function (r) {
     var all = r[0], products = r[1];
     var list = all.filter(function (t) { return !/vape|nicotine/i.test(t.body); });
+    if (!list.length) { return; }
     function prodImg(body) {
       var b = (body || '').toLowerCase(), keys = ['power bank', 'sunscreen', 'blender', 'mask', 'kettle', 'steamer', 'charger', 'shaver', 'trimmer'];
       for (var k = 0; k < keys.length; k++) {
