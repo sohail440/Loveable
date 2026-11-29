@@ -42,8 +42,8 @@ get_header();
   function render() {
     var list = active === 'All' ? posts : posts.filter(function (p) { return p.topic === active; });
     document.getElementById('blog-grid').innerHTML = list.map(function (p) {
-      return '<article class="bcard reveal"><a href="' + IKI.esc(p.url || '/blog/') + '"'><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '"></a>' +
-        '<div class="bb"><span class="eyebrow">' + IKI.esc(p.topic) + ' · ' + IKI.esc(p.date) + '</span><h3><a href="' + IKI.esc(p.url || '/blog/') + '"'>' + IKI.esc(p.title) + '</a></h3><p>' + IKI.esc(p.excerpt) + '</p></div></article>';
+      return '<article class="bcard reveal"><a href="' + IKI.esc(p.url || '/blog/') + '"><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '"></a>' +
+        '<div class="bb"><span class="eyebrow">' + IKI.esc(p.topic) + ' · ' + IKI.esc(p.date) + '</span><h3><a href="' + IKI.esc(p.url || '/blog/') + '">' + IKI.esc(p.title) + '</a></h3><p>' + IKI.esc(p.excerpt) + '</p></div></article>';
     }).join('');
     IKI.initReveals();
   }
