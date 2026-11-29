@@ -16,7 +16,7 @@ INSTALLATION
 6. Create the Home, Shop, Cart, Checkout, About, Contact and FAQ pages as needed. Assign the Cart Page and Checkout Page templates to the matching WooCommerce pages, or use WooCommerce's default page content.
 7. To build a page with Elementor, edit that page with Elementor and save. Elementor-built pages automatically render through the theme's Elementor content template.
 8. Set the homepage in Settings > Reading. In WooCommerce > Settings > Advanced, assign the Cart and Checkout pages.
-9. In Appearance > Customize > Site Identity, set the IKI Mall logo and site title; create and assign Primary and Footer menus under Appearance > Menus.
+9. In Appearance > Customize > Site Identity, set the IKI Mall logo and site title; create and assign Primary, Footer Shop Links and Footer Help Links menus under Appearance > Menus.
 10. In WooCommerce > Settings > General, confirm the store address and PKR currency. Set the WordPress Administration Email under Settings > General for contact-form enquiries.
 
 ELEMENTOR
