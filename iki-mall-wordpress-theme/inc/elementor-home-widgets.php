@@ -239,8 +239,7 @@ class IKI_Mall_Elementor_Testimonials_Widget extends IKI_Mall_Elementor_Base {
 class IKI_Mall_Elementor_Membership_Widget extends IKI_Mall_Elementor_Base {
     public function get_name() { return 'iki-mall-membership'; }
     public function get_title() { return __('IKI Membership CTA', 'iki-mall'); }
-    public function get_icon() { return 'eicon-call-to-action';
-    }
+    public function get_icon() { return 'eicon-call-to-action'; }
     protected function register_controls() {
         $this->start_controls_section('content', array('label' => __('Content', 'iki-mall')));
         $this->add_control('eyebrow', array('label' => __('Eyebrow', 'iki-mall'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => 'MEMBERSHIP'));
@@ -253,12 +252,13 @@ class IKI_Mall_Elementor_Membership_Widget extends IKI_Mall_Elementor_Base {
     }
     protected function render() {
         $s = $this->get_settings_for_display();
-        $bg = !empty($s['background']['url']) ? ' style="background-image:url(' . esc_url($s['background']['url']) . ')"' : '';
-        echo '<section class="iki-el-membership"' . $bg . '><div class="iki-el-membership__inner">';
-        if (!empty($s['eyebrow'])) { echo '<span class="eyebrow">' . esc_html($s['eyebrow']) . '</span>'; }
+        echo '<section class="membership iki-el-membership">';
+        if (!empty($s['background']['url'])) { echo '<img class="bg" loading="lazy" src="' . esc_url($s['background']['url']) . '" alt="">'; }
+        echo '<div class="overlay"><div class="wrap" style="width:100%"><div class="inner reveal">';
+        if (!empty($s['eyebrow'])) { echo '<span class="eyebrow" style="color:#ccc">' . esc_html($s['eyebrow']) . '</span>'; }
         echo '<h2>' . esc_html($s['heading'] ?? '') . '</h2><p>' . esc_html($s['description'] ?? '') . '</p>';
-        echo $this->button_html($s['button_text'] ?? '', $s['button_link'] ?? array(), 'btn light');
-        echo '</div></section>';
+        echo $this->button_html($s['button_text'] ?? 'Join Now', $s['button_link'] ?? array(), 'btn light');
+        echo '</div></div></div></section>';
     }
 }
 
