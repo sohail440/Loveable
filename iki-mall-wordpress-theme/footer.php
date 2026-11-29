@@ -1,4 +1,15 @@
-<footer class="site" id="site-footer"></footer>
+<footer class="site" id="site-footer">
+  <div class="wrap iki-footer-inner">
+    <div class="iki-footer-brand">
+      <a class="logo" href="<?php echo esc_url(home_url('/')); ?>"><?php echo esc_html(get_bloginfo('name') ?: 'IKI MALL'); ?></a>
+      <p><?php echo esc_html(get_bloginfo('description')); ?></p>
+    </div>
+    <nav class="iki-footer-nav" aria-label="<?php esc_attr_e('Footer navigation', 'iki-mall'); ?>">
+      <?php wp_nav_menu(array('theme_location'=>'footer','container'=>false,'fallback_cb'=>false,'depth'=>1)); ?>
+    </nav>
+    <p class="iki-copyright">&copy; <?php echo esc_html(wp_date('Y')); ?> <?php echo esc_html(get_bloginfo('name') ?: 'IKI Mall'); ?>. <?php esc_html_e('All rights reserved.', 'iki-mall'); ?></p>
+  </div>
+</footer>
 <?php wp_footer(); ?>
 </body>
 </html>
