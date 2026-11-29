@@ -164,14 +164,15 @@ get_header();
     var positions = ['pos-r', 'pos-c', 'pos-r', 'pos-l'];
     var callouts = ['left:45%;top:57%', 'left:36%;top:52%', 'left:43%;top:58%', 'left:11%;top:50%'];
     track.innerHTML = slides.map(function (s, i) {
-      return '<div class="hero-slide" style="top:' + (i * 100) + '%">' +
-        '<div class="hero-bg" style="background-image:url(' + s.bg + ')"></div>' +
-        '<div class="hero-wordmark">IKIMALL</div>' +
-        '<img class="hero-fg ' + (positions[i] || 'pos-r') + '" src="' + s.fg + '" alt="' + IKI.esc(s.name) + '">' +
-        '<div class="hero-callout" style="' + (callouts[i] || callouts[0]) + '">' + IKI.esc(s.callout) + '<span class="line"></span></div>' +
-        '<div class="hero-text"><span class="pill">' + IKI.esc(s.pill) + '</span>' +
+      var bg = s.bg ? '<div class="hero-bg" style="background-image:url(' + IKI.esc(s.bg) + ')"></div>' : '<div class="hero-bg"></div>';
+      var fg = s.fg ? '<img class="hero-fg ' + (positions[i] || 'pos-r') + '" src="' + IKI.esc(s.fg) + '" alt="' + IKI.esc(s.name) + '">' : '';
+      var productLink = s.slug ? '/product/' + encodeURIComponent(s.slug) + '/' : '/shop/';
+      return '<div class="hero-slide" style="top:' + (i * 100) + '%">' + bg +
+        '<div class="hero-wordmark">IKIMALL</div>' + fg +
+        '<div class="hero-callout" style="' + (callouts[i] || callouts[0]) + '">' + IKI.esc(s.callout || '') + '<span class="line"></span></div>' +
+        '<div class="hero-text"><span class="pill">' + IKI.esc(s.pill || '') + '</span>' +
         '<h2>' + IKI.esc(s.title || s.name) + '</h2>' +
-        '<a class="btn light" href="/product/' + encodeURIComponent(s.slug) + '"><span class="flip"><b class="f1">Shop Now</b><b class="f2">Shop Now</b></span></a></div></div>';
+        '<a class="btn light" href="' + productLink + '"><span class="flip"><b class="f1">Shop Now</b><b class="f2">Shop Now</b></span></a></div></div>';
     }).join('');
     dots.innerHTML = slides.map(function (_, i) {
       return '<button data-i="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>';
@@ -282,8 +283,9 @@ get_header();
         var prices = inCat.map(function (p) { return p.price; });
         var range = prices.length ? IKI.fmt(Math.min.apply(null, prices)) + ' – ' + IKI.fmt(Math.max.apply(null, prices)) : 'Coming soon';
         var img = a['cat_' + catAssets[cat]];
-        return '<a class="cat-card" href="/shop/?product_cat=' + encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) + '"><img loading="lazy" src="' + img + '" alt="' + cat + '">' +
-          '<span class="count">' + inCat.length + ' products</span><h3>' + cat.replace('IKI ', '') + '</h3><div class="range">' + range + '</div></a>';
+        var visual = img ? '<img loading="lazy" src="' + IKI.esc(img) + '" alt="' + IKI.esc(cat) + '">' : '';
+        return '<a class="cat-card" href="/shop/?product_cat=' + encodeURIComponent(cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')) + '">' + visual +
+          '<span class="count">' + inCat.length + ' products</span><h3>' + IKI.esc(cat.replace('IKI ', '')) + '</h3><div class="range">' + IKI.esc(range) + '</div></a>';
       }).join('');
       $('cat-track').innerHTML = cards;
       var pos = 0, track = $('cat-track');
@@ -367,7 +369,7 @@ get_header();
   /* ---------- blogs (Furnexa overlay cards) ---------- */
   IKI.posts().then(function (posts) {
     $('blog-grid').innerHTML = posts.slice(0, 3).map(function (p) {
-      return '<a class="bpost reveal" href="' + IKI.esc(p.url || '/blog/') + '"><img loading="lazy" src="' + p.image + '" alt="' + IKI.esc(p.title) + '">' +
+      return '<a class="bpost reveal" href="' + IKI.esc(p.url || '/blog/') + '">' + (p.image ? '<img loading="lazy" src="' + IKI.esc(p.image) + '" alt="' + IKI.esc(p.title) + '">' : '') +
         '<span class="bp-cap"><span class="bp-tag">' + IKI.esc(p.topic) + '</span><h3>' + IKI.esc(p.title) + '</h3></span></a>';
     }).join('');
     IKI.initReveals();
