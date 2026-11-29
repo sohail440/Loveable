@@ -63,16 +63,15 @@
     };
   }
   function products() {
-    return Promise.all([getJSON('data/products.json'), assets()]).then(function (values) {
-      var data = values[0], manifest = values[1];
-      var local = firstArray(data, ['products', 'items']).map(function (p) { return normaliseProduct(p, manifest); });
-      if (local.length) return local;
-      throw new Error('No local products');
-    }).catch(function () {
-      return fetch(window.location.origin + '/wp-json/wc/store/v1/products?per_page=100')
-        .then(function (r) { if (!r.ok) throw new Error('WooCommerce Store API unavailable'); return r.json(); })
-        .then(function (data) { return firstArray(data, ['products']).map(normaliseProduct); })
-        .catch(function () { return []; });
+    var localPromise = Promise.all([getJSON('data/products.json'), assets()]).then(function (values) {
+      return firstArray(values[0], ['products', 'items']).map(function (p) { return normaliseProduct(p, values[1]); });
+    }).catch(function () { return []; });
+    var wooPromise = fetch(window.location.origin + '/wp-json/wc/store/v1/products?per_page=100')
+      .then(function (r) { if (!r.ok) throw new Error('WooCommerce Store API unavailable'); return r.json(); })
+      .then(function (data) { return firstArray(data, ['products']).map(function (p) { return normaliseProduct(p); }); })
+      .catch(function () { return []; });
+    return Promise.all([wooPromise, localPromise]).then(function (sets) {
+      return sets[0].length ? sets[0] : sets[1];
     });
   }
   function assets() {
