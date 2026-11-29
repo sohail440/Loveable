@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<header id="site-header"></header>
+
 
 <!-- ============ About hero: striped, arch, marquee behind ============ -->
 <div class="about-hero">
@@ -61,8 +61,8 @@ get_header();
   </div>
 </section>
 
-<footer class="site" id="site-footer"></footer>
-<script src="assets/js/app.js"></script>
+
+
 <script>
 (function () {
   var mq = ''; for (var i = 0; i < 6; i++) mq += 'About us – About us – ';
